@@ -57,14 +57,14 @@
 
             <!-- 演算法切換頁籤 -->
             <div class="inline-flex bg-slate-100 p-1 rounded-xl border border-slate-200 w-full sm:w-auto justify-center" role="tablist">
-                <button data-algo="bubble" class="algo-tab flex-1 sm:flex-none px-4 py-2 rounded-lg text-sm font-semibold transition-all bg-white text-indigo-700 shadow-sm">
-                    氣泡排序法
+                <button data-algo="insertion" class="algo-tab flex-1 sm:flex-none px-4 py-2 rounded-lg text-sm font-semibold transition-all bg-white text-indigo-700 shadow-sm">
+                    插入排序法
                 </button>
                 <button data-algo="selection" class="algo-tab flex-1 sm:flex-none px-4 py-2 rounded-lg text-sm font-semibold transition-all text-slate-600 hover:text-slate-900">
                     選擇排序法
                 </button>
-                <button data-algo="insertion" class="algo-tab flex-1 sm:flex-none px-4 py-2 rounded-lg text-sm font-semibold transition-all text-slate-600 hover:text-slate-900">
-                    插入排序法
+                <button data-algo="bubble" class="algo-tab flex-1 sm:flex-none px-4 py-2 rounded-lg text-sm font-semibold transition-all text-slate-600 hover:text-slate-900">
+                    氣泡排序法
                 </button>
             </div>
         </div>
@@ -105,7 +105,7 @@
                 </div>
 
                 <!-- 長條圖容器 -->
-                <div id="bars-container" class="h-64 sm:h-72 w-full flex items-end justify-center gap-1.5 sm:gap-2.5 pt-8 pb-2 px-2 bg-slate-50/70 rounded-xl border border-slate-100 overflow-hidden">
+                <div id="bars-container" class="h-64 sm:h-72 w-full flex items-end justify-center gap-4 sm:gap-8 pt-10 pb-3 px-4 sm:px-8 bg-slate-50/70 rounded-xl border border-slate-100 overflow-hidden">
                     <!-- JS 動態產生長條 -->
                 </div>
 
@@ -127,63 +127,114 @@
 
             <!-- 操作控制列卡片 -->
             <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 flex flex-col gap-5">
-                <!-- 主要按鈕群 -->
-                <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2.5">
-                    <button id="btn-play" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 active:scale-95 text-white text-sm font-semibold shadow-sm transition-all flex items-center gap-2 cursor-pointer">
-                        <svg id="icon-play" xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
-                            <path d="M8 5v14l11-7z"/>
-                        </svg>
-                        <svg id="icon-pause" xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 hidden" fill="currentColor" viewBox="0 0 24 24">
-                            <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
-                        </svg>
-                        <span id="text-play">開始排序</span>
-                    </button>
-
-                    <button id="btn-step" class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 active:scale-95 text-white text-sm font-semibold shadow-sm transition-all flex items-center gap-1.5 cursor-pointer">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M13 5l7 7-7 7M5 5l7 7-7 7" />
-                        </svg>
-                        單步執行
-                    </button>
-
-                    <button id="btn-reset" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 active:scale-95 text-slate-700 text-sm font-semibold transition-all flex items-center gap-1.5 cursor-pointer">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
-                        </svg>
-                        重置
-                    </button>
-
-                    <button id="btn-random" class="px-4 py-2.5 rounded-xl bg-white hover:bg-slate-50 active:scale-95 text-indigo-600 border border-indigo-200 text-sm font-semibold transition-all flex items-center gap-1.5 cursor-pointer sm:ml-auto">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" />
-                        </svg>
-                        隨機產生陣列
-                    </button>
-                </div>
-
-                <!-- 滑桿控制區 -->
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-3 border-t border-slate-100">
-                    <div>
-                        <div class="flex justify-between items-center mb-2">
-                            <label for="slider-size" class="text-sm font-medium text-slate-700">陣列大小</label>
-                            <span id="val-size" class="text-sm font-bold text-indigo-600 font-mono-code bg-indigo-50 px-2 py-0.5 rounded">8</span>
-                        </div>
-                        <input id="slider-size" type="range" min="5" max="15" value="8" class="w-full h-2 bg-slate-200 rounded-lg cursor-pointer">
-                        <div class="flex justify-between text-xs text-slate-400 mt-1">
-                            <span>5 個</span>
-                            <span>15 個</span>
+                <!-- 資料來源選項：「電腦選號」與「自行輸入」 -->
+                <div class="bg-slate-50 border border-slate-200/80 rounded-xl p-4 flex flex-col gap-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <span class="text-sm font-bold text-slate-700 flex items-center gap-1.5">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-indigo-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 10h16M4 14h16M4 18h16" />
+                            </svg>
+                            資料來源（5 個數字，範圍 1 ~ 50）
+                        </span>
+                        <div class="inline-flex bg-slate-200/70 p-1 rounded-lg border border-slate-200" role="group">
+                            <button id="mode-random" type="button" class="px-3.5 py-1.5 rounded-md text-xs sm:text-sm font-semibold transition-all bg-white text-indigo-700 shadow-sm cursor-pointer">
+                                電腦選號
+                            </button>
+                            <button id="mode-custom" type="button" class="px-3.5 py-1.5 rounded-md text-xs sm:text-sm font-semibold transition-all text-slate-600 hover:text-slate-900 cursor-pointer">
+                                自行輸入
+                            </button>
                         </div>
                     </div>
 
-                    <div>
-                        <div class="flex justify-between items-center mb-2">
-                            <label for="slider-speed" class="text-sm font-medium text-slate-700">播放速度</label>
-                            <span id="val-speed" class="text-sm font-bold text-indigo-600 bg-indigo-50 px-2 py-0.5 rounded">中速</span>
+                    <!-- 模式 1：電腦選號區塊 -->
+                    <div id="panel-random" class="flex flex-wrap items-center justify-between gap-3 pt-1">
+                        <p class="text-xs sm:text-sm text-slate-600">
+                            由電腦隨機產生 5 個介於 1 ~ 50 的不重複整數。
+                        </p>
+                        <button id="btn-random" type="button" class="px-4 py-2 rounded-xl bg-white hover:bg-indigo-50 active:scale-95 text-indigo-600 border border-indigo-200 text-sm font-semibold transition-all flex items-center gap-1.5 shadow-sm cursor-pointer">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                            </svg>
+                            重新產生
+                        </button>
+                    </div>
+
+                    <!-- 模式 2：自行輸入區塊 -->
+                    <div id="panel-custom" class="hidden flex-col gap-3 pt-1">
+                        <div class="flex flex-wrap items-center justify-between gap-3">
+                            <div class="grid grid-cols-5 gap-2 sm:gap-3 flex-1 min-w-[240px]">
+                                <div class="flex flex-col items-center gap-1">
+                                    <label for="input-num-0" class="text-[11px] font-medium text-slate-500">第 1 個</label>
+                                    <input id="input-num-0" type="number" min="1" max="50" step="1" value="34" class="custom-num-input w-full text-center font-mono-code font-bold text-slate-800 bg-white border border-slate-300 rounded-lg py-2 px-1 text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500">
+                                </div>
+                                <div class="flex flex-col items-center gap-1">
+                                    <label for="input-num-1" class="text-[11px] font-medium text-slate-500">第 2 個</label>
+                                    <input id="input-num-1" type="number" min="1" max="50" step="1" value="12" class="custom-num-input w-full text-center font-mono-code font-bold text-slate-800 bg-white border border-slate-300 rounded-lg py-2 px-1 text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500">
+                                </div>
+                                <div class="flex flex-col items-center gap-1">
+                                    <label for="input-num-2" class="text-[11px] font-medium text-slate-500">第 3 個</label>
+                                    <input id="input-num-2" type="number" min="1" max="50" step="1" value="48" class="custom-num-input w-full text-center font-mono-code font-bold text-slate-800 bg-white border border-slate-300 rounded-lg py-2 px-1 text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500">
+                                </div>
+                                <div class="flex flex-col items-center gap-1">
+                                    <label for="input-num-3" class="text-[11px] font-medium text-slate-500">第 4 個</label>
+                                    <input id="input-num-3" type="number" min="1" max="50" step="1" value="7" class="custom-num-input w-full text-center font-mono-code font-bold text-slate-800 bg-white border border-slate-300 rounded-lg py-2 px-1 text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500">
+                                </div>
+                                <div class="flex flex-col items-center gap-1">
+                                    <label for="input-num-4" class="text-[11px] font-medium text-slate-500">第 5 個</label>
+                                    <input id="input-num-4" type="number" min="1" max="50" step="1" value="25" class="custom-num-input w-full text-center font-mono-code font-bold text-slate-800 bg-white border border-slate-300 rounded-lg py-2 px-1 text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500">
+                                </div>
+                            </div>
+                            <button id="btn-apply-custom" type="button" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white text-sm font-semibold shadow-sm transition-all flex items-center gap-1.5 cursor-pointer self-end">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                                </svg>
+                                套用數字
+                            </button>
+                        </div>
+                        <p id="custom-error" class="hidden text-xs sm:text-sm font-medium text-rose-600 bg-rose-50 border border-rose-200 rounded-lg px-3 py-2">
+                            <!-- 驗證錯誤訊息 -->
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 主要按鈕群與播放速度 -->
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-1">
+                    <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2.5">
+                        <button id="btn-play" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 active:scale-95 text-white text-sm font-semibold shadow-sm transition-all flex items-center gap-2 cursor-pointer">
+                            <svg id="icon-play" xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M8 5v14l11-7z"/>
+                            </svg>
+                            <svg id="icon-pause" xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 hidden" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
+                            </svg>
+                            <span id="text-play">開始排序</span>
+                        </button>
+
+                        <button id="btn-step" class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 active:scale-95 text-white text-sm font-semibold shadow-sm transition-all flex items-center gap-1.5 cursor-pointer">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13 5l7 7-7 7M5 5l7 7-7 7" />
+                            </svg>
+                            單步執行
+                        </button>
+
+                        <button id="btn-reset" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 active:scale-95 text-slate-700 text-sm font-semibold transition-all flex items-center gap-1.5 cursor-pointer">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                            </svg>
+                            重置
+                        </button>
+                    </div>
+
+                    <!-- 播放速度滑桿 -->
+                    <div class="w-full sm:w-56">
+                        <div class="flex justify-between items-center mb-1.5">
+                            <label for="slider-speed" class="text-xs font-semibold text-slate-600">播放速度</label>
+                            <span id="val-speed" class="text-xs font-bold text-indigo-600 bg-indigo-50 px-2 py-0.5 rounded">中速</span>
                         </div>
                         <input id="slider-speed" type="range" min="1" max="5" value="3" class="w-full h-2 bg-slate-200 rounded-lg cursor-pointer">
-                        <div class="flex justify-between text-xs text-slate-400 mt-1">
+                        <div class="flex justify-between text-[11px] text-slate-400 mt-1">
                             <span>慢速</span>
-                            <span>極速</span>
+                            <span>快速</span>
                         </div>
                     </div>
                 </div>
@@ -304,9 +355,13 @@
         // ========================
         // 全域狀態管理
         // ========================
-        let currentAlgo = 'bubble';
-        let originalArray = [];
-        let arraySize = 8;
+        const DEFAULT_ARRAY = [34, 12, 48, 7, 25];
+        const ARRAY_LENGTH = 5;
+        const MIN_VAL = 1;
+        const MAX_VAL = 50;
+
+        let currentAlgo = 'insertion';
+        let originalArray = [...DEFAULT_ARRAY];
         let speedLevel = 3;
 
         // 排序步驟紀錄與播放控制
@@ -327,29 +382,50 @@
         const btnStep = document.getElementById('btn-step');
         const btnReset = document.getElementById('btn-reset');
         const btnRandom = document.getElementById('btn-random');
-        const sliderSize = document.getElementById('slider-size');
-        const valSize = document.getElementById('val-size');
         const sliderSpeed = document.getElementById('slider-speed');
         const valSpeed = document.getElementById('val-speed');
         const algoTabs = document.querySelectorAll('.algo-tab');
 
-        // 右側資訊 DOM
-        const infoTitle = document.getElementById('info-title');
-        const infoDesc = document.getElementById('info-desc');
-        const compBest = document.getElementById('comp-best');
-        const compAvg = document.getElementById('comp-avg');
-        const compWorst = document.getElementById('comp-worst');
-        const pseudocodeContainer = document.getElementById('pseudocode-container');
-
+        // 資料來源切換與自行輸入 DOM
+        const modeRandomBtn = document.getElementById('mode-random');
+        const modeCustomBtn = document.getElementById('mode-custom');
+        const panelRandom = document.getElementById('panel-random');
+        const panelCustom = document.getElementById('panel-custom');
+        const btnApplyCustom = document.getElementById('btn-apply-custom');
+        const customError = document.getElementById('custom-error');
+        const customInputs = Array.from(document.querySelectorAll('.custom-num-input'));
         // ========================
         // 產生隨機陣列與步驟預計算
         // ========================
-        function generateRandomArray(size) {
-            const arr = [];
-            for (let i = 0; i < size; i++) {
-                // 產生 12 到 98 之間的整數，視覺比例較好
-                arr.push(Math.floor(Math.random() * 87) + 12);
+        function generateRandomArray(size = ARRAY_LENGTH) {
+            const pool = [];
+            for (let num = MIN_VAL; num <= MAX_VAL; num++) {
+                pool.push(num);
             }
+            // 洗牌後取出前 5 個不重複數字
+            for (let i = pool.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [pool[i], pool[j]] = [pool[j], pool[i]];
+            }
+            return pool.slice(0, size);
+        }
+
+        function syncInputsWithArray(arr) {
+            customInputs.forEach((input, idx) => {
+                input.value = arr[idx] !== undefined ? arr[idx] : '';
+            });
+            hideCustomError();
+        }
+
+        function showCustomError(message) {
+            customError.textContent = message;
+            customError.classList.remove('hidden');
+        }
+
+        function hideCustomError() {
+            customError.textContent = '';
+            customError.classList.add('hidden');
+        }
             return arr;
         }
 
@@ -609,35 +685,34 @@
         // ========================
         function renderBars(arr, { comparing = [], active = [], sorted = [] } = {}) {
             barsContainer.innerHTML = '';
-            const maxVal = Math.max(...arr, 100);
 
             arr.forEach((val, idx) => {
                 const barWrapper = document.createElement('div');
-                barWrapper.className = 'flex flex-col items-center justify-end h-full flex-1 min-w-0 max-w-[64px]';
+                barWrapper.className = 'flex flex-col items-center justify-end h-full flex-1 min-w-0 max-w-[96px]';
 
                 // 決定顏色狀態
                 let colorClass = 'bg-indigo-500'; // 預設未排序
-                let textClass = 'text-slate-600';
+                let textClass = 'text-slate-700 font-bold';
                 if (active.includes(idx)) {
                     colorClass = 'bg-rose-500 shadow-md';
-                    textClass = 'text-rose-600 font-bold';
+                    textClass = 'text-rose-600 font-bold scale-110';
                 } else if (comparing.includes(idx)) {
                     colorClass = 'bg-amber-400 shadow-sm';
-                    textClass = 'text-amber-700 font-bold';
+                    textClass = 'text-amber-700 font-bold scale-105';
                 } else if (sorted.includes(idx)) {
                     colorClass = 'bg-emerald-500';
-                    textClass = 'text-emerald-700 font-semibold';
+                    textClass = 'text-emerald-700 font-bold';
                 }
 
                 // 上方數字標籤
                 const label = document.createElement('span');
-                label.className = `text-xs sm:text-sm font-mono-code mb-1.5 select-none ${textClass}`;
+                label.className = `text-base sm:text-lg font-mono-code mb-2 select-none transition-transform ${textClass}`;
                 label.textContent = val;
 
-                // 直條本體
+                // 直條本體 (依 1~50 範圍等比例計算高度)
                 const bar = document.createElement('div');
-                const heightPercent = Math.max((val / maxVal) * 85, 8);
-                bar.className = `bar-item w-full rounded-t-lg ${colorClass}`;
+                const heightPercent = Math.max((val / MAX_VAL) * 84, 10);
+                bar.className = `bar-item w-full rounded-t-xl ${colorClass}`;
                 bar.style.height = `${heightPercent}%`;
 
                 barWrapper.appendChild(label);
@@ -770,15 +845,57 @@
         });
 
         btnRandom.addEventListener('click', () => {
-            originalArray = generateRandomArray(arraySize);
+            originalArray = generateRandomArray(ARRAY_LENGTH);
+            syncInputsWithArray(originalArray);
             rebuildSteps();
         });
 
-        sliderSize.addEventListener('input', (e) => {
-            arraySize = Number(e.target.value);
-            valSize.textContent = arraySize;
-            originalArray = generateRandomArray(arraySize);
+        modeRandomBtn.addEventListener('click', () => {
+            modeRandomBtn.classList.add('bg-white', 'text-indigo-700', 'shadow-sm');
+            modeRandomBtn.classList.remove('text-slate-600');
+            modeCustomBtn.classList.remove('bg-white', 'text-indigo-700', 'shadow-sm');
+            modeCustomBtn.classList.add('text-slate-600');
+
+            panelRandom.classList.remove('hidden');
+            panelCustom.classList.add('hidden');
+            panelCustom.classList.remove('flex');
+            hideCustomError();
+        });
+
+        modeCustomBtn.addEventListener('click', () => {
+            modeCustomBtn.classList.add('bg-white', 'text-indigo-700', 'shadow-sm');
+            modeCustomBtn.classList.remove('text-slate-600');
+            modeRandomBtn.classList.remove('bg-white', 'text-indigo-700', 'shadow-sm');
+            modeRandomBtn.classList.add('text-slate-600');
+
+            panelRandom.classList.add('hidden');
+            panelCustom.classList.remove('hidden');
+            panelCustom.classList.add('flex');
+            syncInputsWithArray(originalArray);
+        });
+
+        btnApplyCustom.addEventListener('click', () => {
+            const parsed = [];
+            for (let i = 0; i < customInputs.length; i++) {
+                const raw = customInputs[i].value.trim();
+                if (raw === '') {
+                    showCustomError(`第 ${i + 1} 個數字不能是空白喔！請輸入 1 到 50 之間的整數。`);
+                    customInputs[i].focus();
+                    return;
+                }
+                const num = Number(raw);
+                if (!Number.isInteger(num) || num < MIN_VAL || num > MAX_VAL) {
+                    showCustomError(`第 ${i + 1} 個數字「${raw}」不符合規定！請輸入 1 到 50 之間的整數。`);
+                    customInputs[i].focus();
+                    return;
+                }
+                parsed.push(num);
+            }
+
+            hideCustomError();
+            originalArray = parsed;
             rebuildSteps();
+            explanationText.textContent = `已套用你輸入的 5 個數字：[${originalArray.join(', ')}]。點擊「開始排序」或「單步執行」開始觀察吧！`;
         });
 
         sliderSpeed.addEventListener('input', (e) => {
@@ -809,7 +926,8 @@
         // 初始化頁面
         // ========================
         window.addEventListener('DOMContentLoaded', () => {
-            originalArray = generateRandomArray(arraySize);
+            originalArray = [...DEFAULT_ARRAY];
+            syncInputsWithArray(originalArray);
             renderAlgoInfo();
             rebuildSteps();
         });
