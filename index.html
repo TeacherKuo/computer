@@ -3,653 +3,753 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>排序演算法互動視覺化學習平台</title>
-    <!-- 引入 Tailwind CSS -->
+    <title>排序演算法互動實驗室 | Scratch 對應教學</title>
+    <!-- 載入 Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- 引入 Google Fonts (Noto Sans TC 與 JetBrains Mono 顯示程式碼) -->
+    <!-- 載入 Google Fonts (Noto Sans TC 與 Fredoka 圓體數字) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
     <style>
+        /* 全域字體設定 */
         body {
-            font-family: 'Noto Sans TC', 'Inter', sans-serif;
-            background-color: #f8fafc;
+            font-family: 'Noto Sans TC', sans-serif;
+            background-color: #f0f4f8;
+            background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+            background-size: 24px 24px;
         }
-        .font-mono-code {
-            font-family: 'JetBrains Mono', 'Noto Sans TC', monospace;
+        .font-num {
+            font-family: 'Fredoka', 'Noto Sans TC', sans-serif;
         }
-        /* 長條圖平滑過渡動畫 */
+
+        /* ====== Scratch 3.0 擬真積木樣式 ====== */
+        .scratch-workspace {
+            background-color: #f9f9f9;
+            background-image: radial-gradient(#d9e1e8 1.5px, transparent 1.5px);
+            background-size: 20px 20px;
+        }
+
+        .s-block {
+            display: inline-flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 4px;
+            padding: 6px 10px;
+            border-radius: 6px;
+            color: #ffffff;
+            font-weight: 700;
+            font-size: 0.85rem;
+            line-height: 1.4;
+            box-shadow: 0 2px 0 rgba(0, 0, 0, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+            border: 1px solid rgba(0, 0, 0, 0.15);
+            transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+            position: relative;
+            margin-bottom: 3px;
+            max-width: 100%;
+        }
+
+        /* 事件積木（帽子積木） */
+        .s-hat {
+            background-color: #FFBF00;
+            border-color: #CC9900;
+            border-top-left-radius: 20px;
+            border-top-right-radius: 20px;
+            padding-top: 8px;
+            margin-bottom: 4px;
+        }
+        /* 控制積木（C型外框容器） */
+        .s-control {
+            background-color: #FFAB19;
+            border-color: #CF8B17;
+        }
+        .s-c-wrapper {
+            border-left: 14px solid #FFAB19;
+            border-bottom: 10px solid #FFAB19;
+            border-bottom-left-radius: 8px;
+            border-bottom-right-radius: 6px;
+            margin-left: 0;
+            padding-left: 6px;
+            padding-top: 3px;
+            padding-bottom: 3px;
+            position: relative;
+            margin-top: -3px;
+            margin-bottom: 4px;
+            box-shadow: -1px 0 0 #CF8B17, 0 2px 0 #CF8B17;
+        }
+        /* 變數積木 */
+        .s-var {
+            background-color: #FF8C1A;
+            border-color: #DB6E00;
+        }
+        /* 清單積木 */
+        .s-list {
+            background-color: #FF661A;
+            border-color: #E64D00;
+        }
+        /* 運算積木（橢圓/六角） */
+        .s-op {
+            background-color: #59C059;
+            border-color: #389438;
+            border-radius: 999px;
+            padding: 2px 8px;
+            font-size: 0.78rem;
+            box-shadow: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 3px;
+        }
+        .s-op-bool {
+            background-color: #59C059;
+            border-color: #389438;
+            clip-path: polygon(8px 0%, calc(100% - 8px) 0%, 100% 50%, calc(100% - 8px) 100%, 8px 100%, 0% 50%);
+            padding: 3px 12px;
+            font-size: 0.78rem;
+            box-shadow: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+        /* 積木內嵌輸入框 / 下拉選單 */
+        .s-input {
+            background-color: #ffffff;
+            color: #1e293b;
+            border-radius: 999px;
+            padding: 1px 7px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            box-shadow: inset 0 1px 2px rgba(0,0,0,0.12);
+        }
+        .s-dropdown {
+            background-color: rgba(0, 0, 0, 0.16);
+            color: #ffffff;
+            border-radius: 999px;
+            padding: 1px 7px;
+            font-size: 0.78rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 3px;
+        }
+        /* 內嵌變數丸 */
+        .s-var-pill {
+            background-color: #FF8C1A;
+            border: 1px solid #DB6E00;
+            color: #fff;
+            border-radius: 999px;
+            padding: 1px 7px;
+            font-size: 0.76rem;
+            font-weight: 700;
+            box-shadow: 0 1px 0 rgba(0,0,0,0.15);
+        }
+        /* 內嵌清單存取丸 */
+        .s-list-pill {
+            background-color: #FF661A;
+            border: 1px solid #E64D00;
+            color: #fff;
+            border-radius: 999px;
+            padding: 1px 8px;
+            font-size: 0.76rem;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 3px;
+        }
+
+        /* 積木高亮發光效果（連動執行指示） */
+        .scratch-line {
+            transition: all 0.2s ease;
+            border-radius: 8px;
+            padding: 1px 4px;
+            margin-left: -4px;
+            position: relative;
+        }
+        .scratch-line.active-line > .s-block {
+            box-shadow: 0 0 0 3px #fde047, 0 0 14px 4px rgba(250, 204, 21, 0.85) !important;
+            transform: translateX(4px);
+            z-index: 10;
+        }
+        .scratch-line.active-line::before {
+            content: '▶';
+            position: absolute;
+            left: -18px;
+            top: 8px;
+            color: #eab308;
+            font-size: 0.9rem;
+            font-weight: 900;
+            animation: bounce-right 0.6s infinite alternate;
+        }
+        @keyframes bounce-right {
+            from { transform: translateX(0); }
+            to { transform: translateX(4px); }
+        }
+
+        /* 排序方塊與長條動畫 */
         .bar-item {
-            transition: height 0.25s ease, background-color 0.2s ease, transform 0.2s ease;
+            transition: height 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
         }
-        /* 虛擬碼高亮樣式 */
-        .pseudo-line {
-            transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+        .card-item {
+            transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+            user-select: none;
         }
-        .pseudo-line.active {
-            background-color: #fef3c7;
-            color: #92400e;
-            border-left-color: #f59e0b;
-            font-weight: 600;
+        .card-item:hover {
+            transform: translateY(-4px);
         }
-        /* 自訂滑桿樣式 */
-        input[type="range"] {
-            accent-color: #4f46e5;
+        .card-selected {
+            ring: 4px;
+            transform: translateY(-8px) scale(1.06) !important;
+            box-shadow: 0 12px 20px -5px rgba(99, 102, 241, 0.4) !important;
         }
     </style>
 </head>
-<body class="text-slate-800 antialiased min-h-screen flex flex-col">
+<body class="min-h-screen text-slate-800 flex flex-col">
 
-    <!-- 頂部導覽列 -->
-    <header class="bg-white border-b border-slate-200 sticky top-0 z-20 shadow-sm">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row items-center justify-between gap-4">
-            <div class="flex items-center gap-3">
-                <div class="w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center shadow-md">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 4h13M3 8h9m-9 4h6m4 0l4-4m0 0l4 4m-4-4v12" />
-                    </svg>
+    <!-- ==================== 1. 頂部控制列 (Header) ==================== -->
+    <header class="bg-white/95 backdrop-blur-md border-b border-slate-200 sticky top-0 z-30 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+            
+            <!-- 標題與左側演算法切換 -->
+            <div class="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-5">
+                <!-- 網頁標題 -->
+                <div class="flex items-center gap-2.5 shrink-0">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center text-white shadow-md">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M3 4h13M3 8h9m-9 4h6m4 0l4-4m0 0l4 4m-4-4v12"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <h1 class="text-lg sm:text-xl font-black tracking-tight text-slate-800 leading-tight">排序演算法互動實驗室</h1>
+                        <p class="text-[11px] font-medium text-slate-500">視覺化演示 × Scratch 積木同步對照</p>
+                    </div>
                 </div>
-                <div>
-                    <h1 class="text-xl font-bold text-slate-900 tracking-tight">排序演算法視覺化教室</h1>
-                    <p class="text-xs text-slate-500">透過互動動畫與步驟解說，輕鬆理解排序邏輯</p>
-                </div>
+
+                <!-- 演算法切換按鈕（依序：選擇排序法、插入排序法、氣泡排序法） -->
+                <nav class="flex flex-wrap items-center gap-1.5 bg-slate-100 p-1 rounded-xl border border-slate-200" aria-label="排序演算法選擇">
+                    <button id="btn-algo-selection" onclick="switchAlgorithm('selection')" class="algo-tab px-3.5 py-2 rounded-lg text-sm font-bold transition-all cursor-pointer">
+                        選擇排序法
+                    </button>
+                    <button id="btn-algo-insertion" onclick="switchAlgorithm('insertion')" class="algo-tab px-3.5 py-2 rounded-lg text-sm font-bold transition-all cursor-pointer">
+                        插入排序法
+                    </button>
+                    <button id="btn-algo-bubble" onclick="switchAlgorithm('bubble')" class="algo-tab px-3.5 py-2 rounded-lg text-sm font-bold transition-all cursor-pointer">
+                        氣泡排序法
+                    </button>
+                </nav>
             </div>
 
-            <!-- 演算法切換頁籤 -->
-            <div class="inline-flex bg-slate-100 p-1 rounded-xl border border-slate-200 w-full sm:w-auto justify-center" role="tablist">
-                <button data-algo="insertion" class="algo-tab flex-1 sm:flex-none px-4 py-2 rounded-lg text-sm font-semibold transition-all bg-white text-indigo-700 shadow-sm">
-                    插入排序法
+            <!-- 右側資料產生按鈕：「電腦選號」、「自行輸入」 -->
+            <div class="flex items-center gap-2.5 shrink-0">
+                <button onclick="generateRandomNumbers()" class="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-600 active:scale-95 text-white font-bold text-sm shadow-sm shadow-emerald-200 transition-all cursor-pointer">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+                    </svg>
+                    電腦選號
                 </button>
-                <button data-algo="selection" class="algo-tab flex-1 sm:flex-none px-4 py-2 rounded-lg text-sm font-semibold transition-all text-slate-600 hover:text-slate-900">
-                    選擇排序法
-                </button>
-                <button data-algo="bubble" class="algo-tab flex-1 sm:flex-none px-4 py-2 rounded-lg text-sm font-semibold transition-all text-slate-600 hover:text-slate-900">
-                    氣泡排序法
+                <button onclick="openCustomModal()" class="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 active:scale-95 text-white font-bold text-sm shadow-sm shadow-amber-200 transition-all cursor-pointer">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
+                    </svg>
+                    自行輸入
                 </button>
             </div>
         </div>
     </header>
 
-    <!-- 主要內容區 -->
-    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
+    <!-- ==================== 2. 主要內容區 (雙欄佈局) ==================== -->
+    <main class="max-w-7xl mx-auto w-full px-4 sm:px-6 py-5 flex-1 grid grid-cols-1 lg:grid-cols-12 gap-5">
 
-        <!-- 左側主要視覺化與操作區 (8欄) -->
-        <section class="lg:col-span-8 flex flex-col gap-5">
+        <!-- 【左側欄位】：排序互動畫面 (佔 7/12) -->
+        <section class="lg:col-span-7 flex flex-col gap-4">
 
-            <!-- 視覺化畫布卡片 -->
-            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 flex flex-col gap-4">
-                <!-- 顏色圖例與狀態統計 -->
-                <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-100">
-                    <div class="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs font-medium text-slate-600">
-                        <span class="inline-flex items-center gap-1.5">
-                            <span class="w-3 h-3 rounded-full bg-indigo-500 inline-block"></span> 未排序
+            <!-- 排序視覺化舞台卡片 -->
+            <div class="bg-white rounded-3xl shadow-md border border-slate-200 p-4 sm:p-6 flex flex-col gap-4">
+                
+                <!-- 舞台頂部狀態列 -->
+                <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+                    <div class="flex items-center gap-2">
+                        <span id="current-algo-badge" class="px-3 py-1 rounded-full bg-indigo-100 text-indigo-700 font-bold text-xs sm:text-sm">
+                            選擇排序法
                         </span>
-                        <span class="inline-flex items-center gap-1.5">
-                            <span class="w-3 h-3 rounded-full bg-amber-400 inline-block"></span> 正在比較
-                        </span>
-                        <span class="inline-flex items-center gap-1.5">
-                            <span class="w-3 h-3 rounded-full bg-rose-500 inline-block"></span> 交換 / 鍵值 / 最小值
-                        </span>
-                        <span class="inline-flex items-center gap-1.5">
-                            <span class="w-3 h-3 rounded-full bg-emerald-500 inline-block"></span> 已排序完成
+                        <span id="step-counter" class="text-xs sm:text-sm font-bold text-slate-500">
+                            步驟 0 / 0
                         </span>
                     </div>
-                    <div class="flex items-center gap-3 text-xs font-semibold">
-                        <span class="bg-amber-50 text-amber-700 border border-amber-200 px-2.5 py-1 rounded-lg">
-                            比較次數：<span id="stat-comparisons" class="font-mono-code text-sm">0</span>
-                        </span>
-                        <span class="bg-rose-50 text-rose-700 border border-rose-200 px-2.5 py-1 rounded-lg">
-                            交換/移動：<span id="stat-swaps" class="font-mono-code text-sm">0</span>
-                        </span>
+                    <!-- 統計資訊 -->
+                    <div class="flex items-center gap-3 text-xs sm:text-sm font-bold">
+                        <div class="flex items-center gap-1.5 bg-amber-50 text-amber-700 px-3 py-1 rounded-full border border-amber-200">
+                            <span>🔍 比較：</span>
+                            <span id="stat-compare" class="font-num text-base">0</span>
+                        </div>
+                        <div class="flex items-center gap-1.5 bg-rose-50 text-rose-700 px-3 py-1 rounded-full border border-rose-200">
+                            <span>🔄 交換/移動：</span>
+                            <span id="stat-swap" class="font-num text-base">0</span>
+                        </div>
                     </div>
                 </div>
 
-                <!-- 長條圖容器 -->
-                <div id="bars-container" class="h-64 sm:h-72 w-full flex items-end justify-center gap-4 sm:gap-8 pt-10 pb-3 px-4 sm:px-8 bg-slate-50/70 rounded-xl border border-slate-100 overflow-hidden">
-                    <!-- JS 動態產生長條 -->
+                <!-- 顏色圖例 -->
+                <div class="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs font-bold text-slate-600">
+                    <div class="flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded bg-sky-500 inline-block shadow-sm"></span>未排序</div>
+                    <div class="flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded bg-amber-400 inline-block shadow-sm"></span>正在比較</div>
+                    <div class="flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded bg-purple-500 inline-block shadow-sm"></span>最小值 / 基準值</div>
+                    <div class="flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded bg-rose-500 inline-block shadow-sm"></span>交換 / 移動中</div>
+                    <div class="flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded bg-emerald-500 inline-block shadow-sm"></span>已完成排序</div>
                 </div>
 
-                <!-- 即時白話文步驟解說區 -->
-                <div class="bg-indigo-50/80 border border-indigo-100 rounded-xl p-4 flex items-start gap-3 min-h-[76px]">
-                    <div class="w-8 h-8 rounded-full bg-indigo-600 text-white flex items-center justify-center shrink-0 mt-0.5">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                        </svg>
+                <!-- 視覺化長條圖 + 數字卡片區 -->
+                <div class="bg-slate-50 rounded-2xl border-2 border-dashed border-slate-200 p-4 sm:p-6 flex flex-col justify-end min-h-[270px] sm:min-h-[300px] relative">
+                    <!-- 手動練習小提示 -->
+                    <div id="manual-hint" class="absolute top-2.5 right-3 text-[11px] font-bold text-slate-400 bg-white/80 px-2.5 py-1 rounded-full border border-slate-200">
+                        💡 小提示：點擊兩張卡片可手動交換練習
+                    </div>
+
+                    <!-- 長條圖容器 -->
+                    <div id="bars-container" class="flex items-end justify-center gap-3 sm:gap-6 h-40 sm:h-48 px-2 pt-6">
+                        <!-- 由 JavaScript 動態渲染 -->
+                    </div>
+
+                    <!-- 數字卡片與 Scratch 索引 (1~5) -->
+                    <div id="cards-container" class="flex items-center justify-center gap-3 sm:gap-6 mt-3 px-2">
+                        <!-- 由 JavaScript 動態渲染 -->
+                    </div>
+                </div>
+
+                <!-- 白話步驟說明框 -->
+                <div class="bg-indigo-50/90 border border-indigo-200 rounded-2xl p-3.5 sm:p-4 flex items-start gap-3">
+                    <div class="w-8 h-8 rounded-full bg-indigo-500 text-white flex items-center justify-center shrink-0 font-bold text-base shadow-sm mt-0.5">
+                        💬
                     </div>
                     <div class="flex-1">
-                        <div class="text-xs font-bold text-indigo-600 uppercase tracking-wider mb-0.5">即時步驟解說</div>
-                        <p id="explanation-text" class="text-sm sm:text-base font-medium text-slate-800 leading-relaxed">
-                            準備就緒！點擊「開始排序」自動播放，或點擊「單步執行」一步步觀察演算法的運作。
+                        <div class="text-xs font-bold text-indigo-500 mb-0.5">目前步驟說明</div>
+                        <p id="step-description" class="text-sm sm:text-base font-bold text-slate-800 leading-relaxed">
+                            準備就緒！點擊下方「下一步」或「自動播放」，觀察數字如何一步步排好順序。
                         </p>
+                    </div>
+                </div>
+
+                <!-- 操作控制按鈕列 -->
+                <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button id="btn-prev" onclick="prevStep()" class="flex items-center gap-1 px-3.5 py-2.5 rounded-xl bg-slate-200 hover:bg-slate-300 disabled:opacity-40 disabled:cursor-not-allowed text-slate-700 font-bold text-sm transition-all cursor-pointer active:scale-95">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"></path></svg>
+                            上一步
+                        </button>
+                        <button id="btn-next" onclick="nextStep()" class="flex items-center gap-1 px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 disabled:opacity-40 disabled:cursor-not-allowed text-white font-bold text-sm shadow-sm shadow-indigo-200 transition-all cursor-pointer active:scale-95">
+                            下一步
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"></path></svg>
+                        </button>
+                        <button id="btn-play" onclick="toggleAutoPlay()" class="flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-700 text-white font-bold text-sm shadow-sm shadow-purple-200 transition-all cursor-pointer active:scale-95">
+                            <span id="play-icon">▶</span>
+                            <span id="play-text">自動播放</span>
+                        </button>
+                        <button onclick="resetSorting()" class="flex items-center gap-1 px-3.5 py-2.5 rounded-xl bg-white hover:bg-slate-100 border border-slate-300 text-slate-700 font-bold text-sm transition-all cursor-pointer active:scale-95">
+                            ↺ 重置
+                        </button>
+                    </div>
+
+                    <!-- 速度調整 -->
+                    <div class="flex items-center gap-2 bg-slate-100 px-3 py-1.5 rounded-xl border border-slate-200">
+                        <span class="text-xs font-bold text-slate-600">速度</span>
+                        <select id="speed-select" onchange="changeSpeed()" class="bg-white border border-slate-300 rounded-lg px-2 py-1 text-xs font-bold text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-400 cursor-pointer">
+                            <option value="1600">慢速</option>
+                            <option value="950" selected>中速</option>
+                            <option value="450">快速</option>
+                        </select>
                     </div>
                 </div>
             </div>
 
-            <!-- 操作控制列卡片 -->
-            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 flex flex-col gap-5">
-                <!-- 資料來源選項：「電腦選號」與「自行輸入」 -->
-                <div class="bg-slate-50 border border-slate-200/80 rounded-xl p-4 flex flex-col gap-3">
-                    <div class="flex flex-wrap items-center justify-between gap-2">
-                        <span class="text-sm font-bold text-slate-700 flex items-center gap-1.5">
-                            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-indigo-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 10h16M4 14h16M4 18h16" />
-                            </svg>
-                            資料來源（5 個數字，範圍 1 ~ 50）
-                        </span>
-                        <div class="inline-flex bg-slate-200/70 p-1 rounded-lg border border-slate-200" role="group">
-                            <button id="mode-random" type="button" class="px-3.5 py-1.5 rounded-md text-xs sm:text-sm font-semibold transition-all bg-white text-indigo-700 shadow-sm cursor-pointer">
-                                電腦選號
-                            </button>
-                            <button id="mode-custom" type="button" class="px-3.5 py-1.5 rounded-md text-xs sm:text-sm font-semibold transition-all text-slate-600 hover:text-slate-900 cursor-pointer">
-                                自行輸入
-                            </button>
-                        </div>
-                    </div>
+            <!-- 演算法重點小抄卡片 -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 flex items-start gap-3">
+                <div class="text-2xl shrink-0">🧠</div>
+                <div>
+                    <h3 id="tip-title" class="font-bold text-slate-800 text-sm mb-1">選擇排序法（Selection Sort）核心概念</h3>
+                    <p id="tip-content" class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                        每一回合從「還沒排好的數字」裡面找出最小的數字，然後把它交換到最前面。就像是排隊時，老師先挑出最矮的同學站到第 1 個，再從剩下的同學中挑最矮的站到第 2 個。
+                    </p>
+                </div>
+            </div>
 
-                    <!-- 模式 1：電腦選號區塊 -->
-                    <div id="panel-random" class="flex flex-wrap items-center justify-between gap-3 pt-1">
-                        <p class="text-xs sm:text-sm text-slate-600">
-                            由電腦隨機產生 5 個介於 1 ~ 50 的不重複整數。
-                        </p>
-                        <button id="btn-random" type="button" class="px-4 py-2 rounded-xl bg-white hover:bg-indigo-50 active:scale-95 text-indigo-600 border border-indigo-200 text-sm font-semibold transition-all flex items-center gap-1.5 shadow-sm cursor-pointer">
-                            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
-                            </svg>
-                            重新產生
-                        </button>
-                    </div>
+        </section>
 
-                    <!-- 模式 2：自行輸入區塊 -->
-                    <div id="panel-custom" class="hidden flex-col gap-3 pt-1">
-                        <div class="flex flex-wrap items-center justify-between gap-3">
-                            <div class="grid grid-cols-5 gap-2 sm:gap-3 flex-1 min-w-[240px]">
-                                <div class="flex flex-col items-center gap-1">
-                                    <label for="input-num-0" class="text-[11px] font-medium text-slate-500">第 1 個</label>
-                                    <input id="input-num-0" type="number" min="1" max="50" step="1" value="34" class="custom-num-input w-full text-center font-mono-code font-bold text-slate-800 bg-white border border-slate-300 rounded-lg py-2 px-1 text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500">
-                                </div>
-                                <div class="flex flex-col items-center gap-1">
-                                    <label for="input-num-1" class="text-[11px] font-medium text-slate-500">第 2 個</label>
-                                    <input id="input-num-1" type="number" min="1" max="50" step="1" value="12" class="custom-num-input w-full text-center font-mono-code font-bold text-slate-800 bg-white border border-slate-300 rounded-lg py-2 px-1 text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500">
-                                </div>
-                                <div class="flex flex-col items-center gap-1">
-                                    <label for="input-num-2" class="text-[11px] font-medium text-slate-500">第 3 個</label>
-                                    <input id="input-num-2" type="number" min="1" max="50" step="1" value="48" class="custom-num-input w-full text-center font-mono-code font-bold text-slate-800 bg-white border border-slate-300 rounded-lg py-2 px-1 text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500">
-                                </div>
-                                <div class="flex flex-col items-center gap-1">
-                                    <label for="input-num-3" class="text-[11px] font-medium text-slate-500">第 4 個</label>
-                                    <input id="input-num-3" type="number" min="1" max="50" step="1" value="7" class="custom-num-input w-full text-center font-mono-code font-bold text-slate-800 bg-white border border-slate-300 rounded-lg py-2 px-1 text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500">
-                                </div>
-                                <div class="flex flex-col items-center gap-1">
-                                    <label for="input-num-4" class="text-[11px] font-medium text-slate-500">第 5 個</label>
-                                    <input id="input-num-4" type="number" min="1" max="50" step="1" value="25" class="custom-num-input w-full text-center font-mono-code font-bold text-slate-800 bg-white border border-slate-300 rounded-lg py-2 px-1 text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500">
-                                </div>
-                            </div>
-                            <button id="btn-apply-custom" type="button" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white text-sm font-semibold shadow-sm transition-all flex items-center gap-1.5 cursor-pointer self-end">
-                                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
-                                </svg>
-                                套用數字
-                            </button>
-                        </div>
-                        <p id="custom-error" class="hidden text-xs sm:text-sm font-medium text-rose-600 bg-rose-50 border border-rose-200 rounded-lg px-3 py-2">
-                            <!-- 驗證錯誤訊息 -->
-                        </p>
+        <!-- 【右側欄位】：Scratch 積木程式碼區 (佔 5/12) -->
+        <section class="lg:col-span-5 flex flex-col">
+            <div class="bg-white rounded-3xl shadow-md border border-slate-200 overflow-hidden flex flex-col h-full">
+                
+                <!-- Scratch 區域標題列 -->
+                <div class="bg-slate-800 text-white px-4 py-3 flex items-center justify-between">
+                    <div class="flex items-center gap-2">
+                        <span class="w-3 h-3 rounded-full bg-rose-400"></span>
+                        <span class="w-3 h-3 rounded-full bg-amber-400"></span>
+                        <span class="w-3 h-3 rounded-full bg-emerald-400"></span>
+                        <h2 class="text-sm font-bold ml-1.5 tracking-wide">Scratch 積木程式碼</h2>
+                    </div>
+                    <span id="scratch-algo-label" class="text-xs bg-white/15 px-2.5 py-0.5 rounded-full font-bold text-amber-300">
+                        選擇排序法
+                    </span>
+                </div>
+
+                <!-- 模擬 Scratch 舞台變數監看器 -->
+                <div class="bg-slate-100 border-b border-slate-200 px-4 py-2.5 flex flex-wrap items-center gap-2">
+                    <span class="text-[11px] font-bold text-slate-500 mr-1">變數監看：</span>
+                    <div id="variables-monitor" class="flex flex-wrap items-center gap-2">
+                        <!-- 由 JavaScript 動態渲染 -->
                     </div>
                 </div>
 
-                <!-- 主要按鈕群與播放速度 -->
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-1">
-                    <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2.5">
-                        <button id="btn-play" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 active:scale-95 text-white text-sm font-semibold shadow-sm transition-all flex items-center gap-2 cursor-pointer">
-                            <svg id="icon-play" xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
-                                <path d="M8 5v14l11-7z"/>
-                            </svg>
-                            <svg id="icon-pause" xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 hidden" fill="currentColor" viewBox="0 0 24 24">
-                                <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
-                            </svg>
-                            <span id="text-play">開始排序</span>
-                        </button>
-
-                        <button id="btn-step" class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 active:scale-95 text-white text-sm font-semibold shadow-sm transition-all flex items-center gap-1.5 cursor-pointer">
-                            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M13 5l7 7-7 7M5 5l7 7-7 7" />
-                            </svg>
-                            單步執行
-                        </button>
-
-                        <button id="btn-reset" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 active:scale-95 text-slate-700 text-sm font-semibold transition-all flex items-center gap-1.5 cursor-pointer">
-                            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
-                            </svg>
-                            重置
-                        </button>
+                <!-- 擬真 Scratch 積木工作區 -->
+                <div class="scratch-workspace p-4 sm:p-5 pl-7 sm:pl-8 flex-1 overflow-x-auto">
+                    <div id="scratch-code-container" class="inline-block min-w-[280px]">
+                        <!-- 由 JavaScript 動態渲染對應演算法的 Scratch 積木 -->
                     </div>
+                </div>
 
-                    <!-- 播放速度滑桿 -->
-                    <div class="w-full sm:w-56">
-                        <div class="flex justify-between items-center mb-1.5">
-                            <label for="slider-speed" class="text-xs font-semibold text-slate-600">播放速度</label>
-                            <span id="val-speed" class="text-xs font-bold text-indigo-600 bg-indigo-50 px-2 py-0.5 rounded">中速</span>
-                        </div>
-                        <input id="slider-speed" type="range" min="1" max="5" value="3" class="w-full h-2 bg-slate-200 rounded-lg cursor-pointer">
-                        <div class="flex justify-between text-[11px] text-slate-400 mt-1">
-                            <span>慢速</span>
-                            <span>快速</span>
-                        </div>
-                    </div>
+                <!-- 底部說明 -->
+                <div class="bg-slate-50 border-t border-slate-200 px-4 py-2 text-[11px] font-medium text-slate-500 flex items-center gap-1.5">
+                    <span class="text-amber-500 font-bold">▶</span>
+                    執行時發亮的積木，代表左側畫面正在執行的 Scratch 指令。
                 </div>
             </div>
         </section>
 
-        <!-- 右側演算法原理與虛擬碼卡片 (4欄) -->
-        <aside class="lg:col-span-4 flex flex-col gap-5">
-            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 flex flex-col gap-4 h-full">
-                <div>
-                    <span class="inline-block text-xs font-bold text-indigo-600 bg-indigo-50 border border-indigo-100 px-2.5 py-1 rounded-full mb-2">演算法原理</span>
-                    <h2 id="info-title" class="text-lg font-bold text-slate-900">氣泡排序法 (Bubble Sort)</h2>
-                    <p id="info-desc" class="text-sm text-slate-600 mt-2 leading-relaxed">
-                        反覆走訪陣列，每次比較相鄰的兩個元素，如果順序錯誤就交換它們。每一輪結束後，目前最大的數字都會像泡泡一樣「浮」到最右邊。
-                    </p>
-                </div>
-
-                <!-- 時間複雜度表格 -->
-                <div class="bg-slate-50 rounded-xl p-3.5 border border-slate-100">
-                    <div class="text-xs font-bold text-slate-500 mb-2">時間複雜度 (Time Complexity)</div>
-                    <div class="grid grid-cols-3 gap-2 text-center">
-                        <div class="bg-white rounded-lg p-2 border border-slate-200">
-                            <div class="text-[11px] text-slate-400">最佳</div>
-                            <div id="comp-best" class="text-sm font-bold text-emerald-600 font-mono-code mt-0.5">O(n)</div>
-                        </div>
-                        <div class="bg-white rounded-lg p-2 border border-slate-200">
-                            <div class="text-[11px] text-slate-400">平均</div>
-                            <div id="comp-avg" class="text-sm font-bold text-amber-600 font-mono-code mt-0.5">O(n²)</div>
-                        </div>
-                        <div class="bg-white rounded-lg p-2 border border-slate-200">
-                            <div class="text-[11px] text-slate-400">最差</div>
-                            <div id="comp-worst" class="text-sm font-bold text-rose-600 font-mono-code mt-0.5">O(n²)</div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- 虛擬碼追蹤區 -->
-                <div class="flex-1 flex flex-col">
-                    <div class="flex items-center justify-between mb-2">
-                        <span class="text-xs font-bold text-slate-500">虛擬碼執行追蹤 (Pseudocode)</span>
-                        <span class="text-[11px] text-amber-600 bg-amber-50 px-2 py-0.5 rounded font-medium">高亮處為目前步驟</span>
-                    </div>
-                    <div id="pseudocode-container" class="font-mono-code text-xs sm:text-[13px] bg-slate-900 text-slate-300 rounded-xl p-3 overflow-x-auto flex-1 flex flex-col gap-1 border border-slate-800 shadow-inner">
-                        <!-- JS 動態產生虛擬碼行 -->
-                    </div>
-                </div>
-            </div>
-        </aside>
     </main>
 
-    <footer class="text-center py-4 text-xs text-slate-400">
-        專為程式設計教學打造 · 單檔離線即可運作
-    </footer>
+    <!-- ==================== 3. 「自行輸入」彈跳視窗 Modal ==================== -->
+    <div id="custom-modal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-3xl shadow-2xl border border-slate-200 w-full max-w-md p-6 transform transition-all">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="text-lg font-black text-slate-800 flex items-center gap-2">
+                    <span class="text-amber-500">✏️</span> 自行輸入 5 個數字
+                </h3>
+                <button onclick="closeCustomModal()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center font-bold cursor-pointer">✕</button>
+            </div>
+            
+            <p class="text-sm text-slate-600 mb-4 leading-relaxed">
+                請輸入 <b>5 個介於 1 ~ 50 的不重複整數</b>（可用空白、逗號分隔，或直接填入下方格子）：
+            </p>
 
+            <!-- 五個獨立輸入框 -->
+            <div class="grid grid-cols-5 gap-2 mb-4">
+                <div class="flex flex-col items-center gap-1">
+                    <span class="text-[11px] font-bold text-slate-400">第 1 個</span>
+                    <input id="input-num-0" type="number" min="1" max="50" class="w-full h-12 text-center font-num text-lg font-bold border-2 border-slate-300 rounded-xl focus:border-amber-500 focus:ring-2 focus:ring-amber-200 focus:outline-none">
+                </div>
+                <div class="flex flex-col items-center gap-1">
+                    <span class="text-[11px] font-bold text-slate-400">第 2 個</span>
+                    <input id="input-num-1" type="number" min="1" max="50" class="w-full h-12 text-center font-num text-lg font-bold border-2 border-slate-300 rounded-xl focus:border-amber-500 focus:ring-2 focus:ring-amber-200 focus:outline-none">
+                </div>
+                <div class="flex flex-col items-center gap-1">
+                    <span class="text-[11px] font-bold text-slate-400">第 3 個</span>
+                    <input id="input-num-2" type="number" min="1" max="50" class="w-full h-12 text-center font-num text-lg font-bold border-2 border-slate-300 rounded-xl focus:border-amber-500 focus:ring-2 focus:ring-amber-200 focus:outline-none">
+                </div>
+                <div class="flex flex-col items-center gap-1">
+                    <span class="text-[11px] font-bold text-slate-400">第 4 個</span>
+                    <input id="input-num-3" type="number" min="1" max="50" class="w-full h-12 text-center font-num text-lg font-bold border-2 border-slate-300 rounded-xl focus:border-amber-500 focus:ring-2 focus:ring-amber-200 focus:outline-none">
+                </div>
+                <div class="flex flex-col items-center gap-1">
+                    <span class="text-[11px] font-bold text-slate-400">第 5 個</span>
+                    <input id="input-num-4" type="number" min="1" max="50" class="w-full h-12 text-center font-num text-lg font-bold border-2 border-slate-300 rounded-xl focus:border-amber-500 focus:ring-2 focus:ring-amber-200 focus:outline-none">
+                </div>
+            </div>
+
+            <!-- 錯誤訊息提示區 -->
+            <div id="modal-error" class="hidden mb-4 p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-600 text-xs font-bold"></div>
+
+            <div class="flex items-center justify-end gap-2">
+                <button onclick="closeCustomModal()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm cursor-pointer">取消</button>
+                <button onclick="applyCustomNumbers()" class="px-5 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-sm shadow-sm cursor-pointer">套用數字</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== 4. 輕量提示 Toast ==================== -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 bg-slate-800 text-white px-5 py-2.5 rounded-full shadow-xl text-sm font-bold opacity-0 pointer-events-none transition-all duration-300 z-50">
+        提示訊息
+    </div>
+
+    <!-- ==================== 5. JavaScript 核心邏輯 ==================== -->
     <script>
-        // ========================
-        // 演算法資訊與虛擬碼資料庫
-        // ========================
+        // -------- 全域狀態變數 --------
+        let currentAlgo = 'selection'; // 'selection' | 'insertion' | 'bubble'
+        let initialNumbers = [];       // 原始的 5 個數字
+        let steps = [];                // 預先計算好的完整排序步驟陣列
+        let currentStepIndex = 0;      // 目前停留在第幾個步驟
+        let autoPlayTimer = null;      // 自動播放計時器
+        let selectedManualIdx = null;  // 學生手動點擊交換時選中的索引 (0~4)
+
+        // 演算法中英文與核心概念資訊
         const ALGO_INFO = {
-            bubble: {
-                title: '氣泡排序法 (Bubble Sort)',
-                desc: '反覆走訪陣列，每次比較相鄰的兩個元素，如果左邊大於右邊就交換位置。每一輪結束後，未排序區中最大的數字都會像泡泡一樣「浮」到最右邊。',
-                best: 'O(n)',
-                avg: 'O(n²)',
-                worst: 'O(n²)',
-                code: [
-                    'for i = 0 到 n-2:',
-                    '  for j = 0 到 n-i-2:',
-                    '    比較 arr[j] 與 arr[j+1]',
-                    '    if arr[j] > arr[j+1]:',
-                    '      交換 arr[j] 與 arr[j+1]',
-                    '  標記 arr[n-i-1] 已排序完成'
-                ]
-            },
             selection: {
-                title: '選擇排序法 (Selection Sort)',
-                desc: '每一輪從「未排序區」中掃描並找出最小的元素，然後將它與未排序區的第一個元素交換位置。如同每次挑選班上最矮的同學排到最前面。',
-                best: 'O(n²)',
-                avg: 'O(n²)',
-                worst: 'O(n²)',
-                code: [
-                    'for i = 0 到 n-2:',
-                    '  minIdx = i (假設目前最小值在 i)',
-                    '  for j = i+1 到 n-1:',
-                    '    if arr[j] < arr[minIdx]:',
-                    '      minIdx = j (更新最小值位置)',
-                    '  if minIdx != i: 交換 arr[i] 與 arr[minIdx]',
-                    '  標記 arr[i] 已排序完成'
-                ]
+                name: '選擇排序法',
+                title: '選擇排序法（Selection Sort）核心概念',
+                content: '每一回合從「還沒排好的數字」裡面找出最小的數字，然後把它交換到最前面。就像是排隊時，老師先挑出最矮的同學站到第 1 個，再從剩下的同學中挑最矮的站到第 2 個。',
+                colorClass: 'bg-indigo-600 text-white shadow-sm'
             },
             insertion: {
-                title: '插入排序法 (Insertion Sort)',
-                desc: '將陣列分為左邊「已排序區」與右邊「未排序區」。每次拿取未排序的第一個數字（鍵值），像整理撲克牌一樣，由右向左找到合適位置並插入。',
-                best: 'O(n)',
-                avg: 'O(n²)',
-                worst: 'O(n²)',
-                code: [
-                    '標記 arr[0] 為初始已排序區',
-                    'for i = 1 到 n-1:',
-                    '  key = arr[i], j = i - 1',
-                    '  while j >= 0 且 arr[j] > key:',
-                    '    將 arr[j] 向右移動一格 (arr[j+1] = arr[j])',
-                    '    j = j - 1',
-                    '  將 key 插入 arr[j+1] 位置'
-                ]
+                name: '插入排序法',
+                title: '插入排序法（Insertion Sort）核心概念',
+                content: '就像玩撲克牌時整理手牌一樣！每次從後面抽出一張新牌（基準值），跟前面已經排好的牌由後往前比較，把比較大的牌往右移一格，最後把新牌「插入」正確的空位。',
+                colorClass: 'bg-teal-600 text-white shadow-sm'
+            },
+            bubble: {
+                name: '氣泡排序法',
+                title: '氣泡排序法（Bubble Sort）核心概念',
+                content: '從頭開始，每次比較「相鄰」的兩個數字。如果左邊比右邊大，就讓它們交換位置。每一回合結束時，最大的數字就會像水裡的氣泡一樣，慢慢「浮」到最右邊！',
+                colorClass: 'bg-rose-600 text-white shadow-sm'
             }
         };
 
-        // 播放速度對應表 (毫秒)
-        const SPEED_MAP = {
-            1: { label: '極慢', delay: 1100 },
-            2: { label: '慢速', delay: 700 },
-            3: { label: '中速', delay: 400 },
-            4: { label: '快速', delay: 180 },
-            5: { label: '極速', delay: 60 }
+        // -------- 初始化 --------
+        window.onload = function () {
+            generateRandomNumbers(false); // 預設先由電腦產生 5 個 1~50 不重複整數
+            switchAlgorithm('selection'); // 預設顯示選擇排序法
         };
 
-        // ========================
-        // 全域狀態管理
-        // ========================
-        const DEFAULT_ARRAY = [34, 12, 48, 7, 25];
-        const ARRAY_LENGTH = 5;
-        const MIN_VAL = 1;
-        const MAX_VAL = 50;
-
-        let currentAlgo = 'insertion';
-        let originalArray = [...DEFAULT_ARRAY];
-        let speedLevel = 3;
-
-        // 排序步驟紀錄與播放控制
-        let steps = [];
-        let currentStepIndex = -1;
-        let isPlaying = false;
-        let playTimer = null;
-
-        // DOM 元素快取
-        const barsContainer = document.getElementById('bars-container');
-        const explanationText = document.getElementById('explanation-text');
-        const statComparisons = document.getElementById('stat-comparisons');
-        const statSwaps = document.getElementById('stat-swaps');
-        const btnPlay = document.getElementById('btn-play');
-        const iconPlay = document.getElementById('icon-play');
-        const iconPause = document.getElementById('icon-pause');
-        const textPlay = document.getElementById('text-play');
-        const btnStep = document.getElementById('btn-step');
-        const btnReset = document.getElementById('btn-reset');
-        const btnRandom = document.getElementById('btn-random');
-        const sliderSpeed = document.getElementById('slider-speed');
-        const valSpeed = document.getElementById('val-speed');
-        const algoTabs = document.querySelectorAll('.algo-tab');
-
-        // 資料來源切換與自行輸入 DOM
-        const modeRandomBtn = document.getElementById('mode-random');
-        const modeCustomBtn = document.getElementById('mode-custom');
-        const panelRandom = document.getElementById('panel-random');
-        const panelCustom = document.getElementById('panel-custom');
-        const btnApplyCustom = document.getElementById('btn-apply-custom');
-        const customError = document.getElementById('custom-error');
-        const customInputs = Array.from(document.querySelectorAll('.custom-num-input'));
-        // ========================
-        // 產生隨機陣列與步驟預計算
-        // ========================
-        function generateRandomArray(size = ARRAY_LENGTH) {
-            const pool = [];
-            for (let num = MIN_VAL; num <= MAX_VAL; num++) {
-                pool.push(num);
-            }
-            // 洗牌後取出前 5 個不重複數字
-            for (let i = pool.length - 1; i > 0; i--) {
-                const j = Math.floor(Math.random() * (i + 1));
-                [pool[i], pool[j]] = [pool[j], pool[i]];
-            }
-            return pool.slice(0, size);
+        // 顯示 Toast 提示訊息（不使用 alert）
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            toast.textContent = msg;
+            toast.classList.remove('opacity-0', 'translate-y-2');
+            toast.classList.add('opacity-100', 'translate-y-0');
+            clearTimeout(toast._timer);
+            toast._timer = setTimeout(() => {
+                toast.classList.remove('opacity-100', 'translate-y-0');
+                toast.classList.add('opacity-0', 'translate-y-2');
+            }, 2200);
         }
 
-        function syncInputsWithArray(arr) {
-            customInputs.forEach((input, idx) => {
-                input.value = arr[idx] !== undefined ? arr[idx] : '';
+        // -------- 1. 電腦選號（5個 1~50 不重複整數） --------
+        function generateRandomNumbers(showMsg = true) {
+            stopAutoPlay();
+            const set = new Set();
+            while (set.size < 5) {
+                set.add(Math.floor(Math.random() * 50) + 1);
+            }
+            initialNumbers = Array.from(set);
+            selectedManualIdx = null;
+            rebuildStepsAndRender();
+            if (showMsg) showToast('已隨機產生 5 個新號碼！');
+        }
+
+        // -------- 2. 自行輸入視窗邏輯 --------
+        function openCustomModal() {
+            stopAutoPlay();
+            for (let i = 0; i < 5; i++) {
+                document.getElementById(`input-num-${i}`).value = initialNumbers[i] ?? '';
+            }
+            document.getElementById('modal-error').classList.add('hidden');
+            const modal = document.getElementById('custom-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.getElementById('input-num-0').focus();
+        }
+
+        function closeCustomModal() {
+            const modal = document.getElementById('custom-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function applyCustomNumbers() {
+            const nums = [];
+            const seen = new Set();
+            const errBox = document.getElementById('modal-error');
+
+            for (let i = 0; i < 5; i++) {
+                const raw = document.getElementById(`input-num-${i}`).value.trim();
+                if (raw === '') {
+                    errBox.textContent = `請填寫第 ${i + 1} 個數字，5 個格子都要輸入喔！`;
+                    errBox.classList.remove('hidden');
+                    return;
+                }
+                const val = Number(raw);
+                if (!Number.isInteger(val) || val < 1 || val > 50) {
+                    errBox.textContent = `第 ${i + 1} 個數字「${raw}」無效，請輸入 1 ~ 50 之間的整數。`;
+                    errBox.classList.remove('hidden');
+                    return;
+                }
+                if (seen.has(val)) {
+                    errBox.textContent = `數字「${val}」重複了！請輸入 5 個不重複的整數。`;
+                    errBox.classList.remove('hidden');
+                    return;
+                }
+                seen.add(val);
+                nums.push(val);
+            }
+
+            initialNumbers = nums;
+            selectedManualIdx = null;
+            closeCustomModal();
+            rebuildStepsAndRender();
+            showToast('已套用你輸入的 5 個數字！');
+        }
+
+        // -------- 3. 切換演算法 --------
+        function switchAlgorithm(algo) {
+            stopAutoPlay();
+            currentAlgo = algo;
+            selectedManualIdx = null;
+
+            // 更新頂部標籤樣式
+            ['selection', 'insertion', 'bubble'].forEach(key => {
+                const btn = document.getElementById(`btn-algo-${key}`);
+                if (key === algo) {
+                    btn.className = `algo-tab px-3.5 py-2 rounded-lg text-sm font-bold transition-all cursor-pointer ${ALGO_INFO[key].colorClass}`;
+                } else {
+                    btn.className = 'algo-tab px-3.5 py-2 rounded-lg text-sm font-bold transition-all cursor-pointer text-slate-600 hover:bg-slate-200';
+                }
             });
-            hideCustomError();
+
+            // 更新文字說明
+            document.getElementById('current-algo-badge').textContent = ALGO_INFO[algo].name;
+            document.getElementById('scratch-algo-label').textContent = ALGO_INFO[algo].name;
+            document.getElementById('tip-title').textContent = ALGO_INFO[algo].title;
+            document.getElementById('tip-content').textContent = ALGO_INFO[algo].content;
+
+            // 重新渲染 Scratch 積木程式碼
+            renderScratchBlocks(algo);
+
+            // 重新產生步驟並渲染
+            rebuildStepsAndRender();
         }
 
-        function showCustomError(message) {
-            customError.textContent = message;
-            customError.classList.remove('hidden');
+        // -------- 4. 建立完整排序步驟快照 --------
+        function rebuildStepsAndRender() {
+            if (currentAlgo === 'selection') {
+                steps = generateSelectionSteps(initialNumbers);
+            } else if (currentAlgo === 'insertion') {
+                steps = generateInsertionSteps(initialNumbers);
+            } else {
+                steps = generateBubbleSteps(initialNumbers);
+            }
+            currentStepIndex = 0;
+            renderCurrentStep();
         }
 
-        function hideCustomError() {
-            customError.textContent = '';
-            customError.classList.add('hidden');
-        }
-            return arr;
-        }
+        // 選擇排序法步驟產生器
+        function generateSelectionSteps(src) {
+            const arr = [...src];
+            const n = arr.length;
+            const list = [];
+            let compares = 0;
+            let swaps = 0;
+            const sorted = [];
 
-        // 建立步驟物件的輔助函式
-        function recordStep(list, arr, { comparing = [], active = [], sorted = [], comparisons = 0, swaps = 0, line = -1, msg = '' }) {
             list.push({
-                array: [...arr],
-                comparing: [...comparing],
-                active: [...active],
-                sorted: [...sorted],
-                comparisons,
-                swaps,
-                line,
-                msg
+                arr: [...arr], comparing: [], minOrKey: null, swapping: [], sorted: [],
+                compares, swaps, line: 'hat',
+                vars: { i: '-', j: '-', '最小值位置': '-', '暫存': '-' },
+                desc: `準備開始「選擇排序法」！原始數字為 [${arr.join(', ')}]。`
             });
-        }
-
-        // 1. 氣泡排序步驟生成器
-        function generateBubbleSortSteps(inputArr) {
-            const arr = [...inputArr];
-            const n = arr.length;
-            const list = [];
-            const sorted = [];
-            let comparisons = 0;
-            let swaps = 0;
-
-            for (let i = 0; i < n - 1; i++) {
-                let swappedInPass = false;
-                for (let j = 0; j < n - i - 1; j++) {
-                    comparisons++;
-                    recordStep(list, arr, {
-                        comparing: [j, j + 1],
-                        sorted,
-                        comparisons,
-                        swaps,
-                        line: 2,
-                        msg: `比較第 ${j + 1} 個數字「${arr[j]}」與第 ${j + 2} 個數字「${arr[j + 1]}」`
-                    });
-
-                    if (arr[j] > arr[j + 1]) {
-                        const leftVal = arr[j];
-                        const rightVal = arr[j + 1];
-                        [arr[j], arr[j + 1]] = [arr[j + 1], arr[j]];
-                        swaps++;
-                        swappedInPass = true;
-                        recordStep(list, arr, {
-                            active: [j, j + 1],
-                            sorted,
-                            comparisons,
-                            swaps,
-                            line: 4,
-                            msg: `因為 ${leftVal} > ${rightVal}，將這兩個數字交換位置！`
-                        });
-                    }
-                }
-                sorted.push(n - 1 - i);
-                recordStep(list, arr, {
-                    sorted,
-                    comparisons,
-                    swaps,
-                    line: 5,
-                    msg: `第 ${i + 1} 輪結束！數字「${arr[n - 1 - i]}」已固定在正確位置。`
-                });
-
-                // 提早結束優化：若本輪沒有任何交換，代表全部已排序
-                if (!swappedInPass) {
-                    const allSorted = Array.from({ length: n }, (_, k) => k);
-                    recordStep(list, arr, {
-                        sorted: allSorted,
-                        comparisons,
-                        swaps,
-                        line: -1,
-                        msg: `🎉 本輪沒有發生任何交換，所有數字都已排序完成！`
-                    });
-                    return list;
-                }
-            }
-
-            const allSorted = Array.from({ length: n }, (_, k) => k);
-            recordStep(list, arr, {
-                sorted: allSorted,
-                comparisons,
-                swaps,
-                line: -1,
-                msg: `🎉 氣泡排序完成！總共進行了 ${comparisons} 次比較與 ${swaps} 次交換。`
-            });
-            return list;
-        }
-
-        // 2. 選擇排序步驟生成器
-        function generateSelectionSortSteps(inputArr) {
-            const arr = [...inputArr];
-            const n = arr.length;
-            const list = [];
-            const sorted = [];
-            let comparisons = 0;
-            let swaps = 0;
 
             for (let i = 0; i < n - 1; i++) {
                 let minIdx = i;
-                recordStep(list, arr, {
-                    active: [minIdx],
-                    sorted,
-                    comparisons,
-                    swaps,
-                    line: 1,
-                    msg: `第 ${i + 1} 輪開始：先假設第 ${i + 1} 個數字「${arr[minIdx]}」是目前最小值。`
+                list.push({
+                    arr: [...arr], comparing: [], minOrKey: minIdx, swapping: [], sorted: [...sorted],
+                    compares, swaps, line: 'sel-set-min',
+                    vars: { i: i + 1, j: '-', '最小值位置': minIdx + 1, '暫存': '-' },
+                    desc: `第 ${i + 1} 回合：先假設目前未排序的第 ${i + 1} 個數字（${arr[minIdx]}）是最小值。`
                 });
 
                 for (let j = i + 1; j < n; j++) {
-                    comparisons++;
-                    recordStep(list, arr, {
-                        comparing: [j],
-                        active: [minIdx],
-                        sorted,
-                        comparisons,
-                        swaps,
-                        line: 3,
-                        msg: `比較「${arr[j]}」與目前最小值「${arr[minIdx]}」...`
+                    compares++;
+                    const isSmaller = arr[j] < arr[minIdx];
+                    list.push({
+                        arr: [...arr], comparing: [j], minOrKey: minIdx, swapping: [], sorted: [...sorted],
+                        compares, swaps, line: 'sel-if',
+                        vars: { i: i + 1, j: j + 1, '最小值位置': minIdx + 1, '暫存': '-' },
+                        desc: `比較第 ${j + 1} 項（${arr[j]}）與目前最小值第 ${minIdx + 1} 項（${arr[minIdx]}）：${isSmaller ? `${arr[j]} 比較小！` : `${arr[j]} 沒有比較小。`}`
                     });
 
-                    if (arr[j] < arr[minIdx]) {
+                    if (isSmaller) {
                         minIdx = j;
-                        recordStep(list, arr, {
-                            active: [minIdx],
-                            sorted,
-                            comparisons,
-                            swaps,
-                            line: 4,
-                            msg: `找到更小的數字了！更新目前最小值為「${arr[minIdx]}」（位置 ${minIdx + 1}）。`
+                        list.push({
+                            arr: [...arr], comparing: [], minOrKey: minIdx, swapping: [], sorted: [...sorted],
+                            compares, swaps, line: 'sel-update-min',
+                            vars: { i: i + 1, j: j + 1, '最小值位置': minIdx + 1, '暫存': '-' },
+                            desc: `更新「最小值位置」為第 ${minIdx + 1} 項（數字 ${arr[minIdx]}）。`
                         });
                     }
                 }
 
                 if (minIdx !== i) {
-                    const oldVal = arr[i];
-                    const minVal = arr[minIdx];
-                    [arr[i], arr[minIdx]] = [arr[minIdx], arr[i]];
+                    const temp = arr[i];
+                    list.push({
+                        arr: [...arr], comparing: [], minOrKey: minIdx, swapping: [i, minIdx], sorted: [...sorted],
+                        compares, swaps, line: 'sel-swap-1',
+                        vars: { i: i + 1, j: '-', '最小值位置': minIdx + 1, '暫存': temp },
+                        desc: `找到本回合最小值 ${arr[minIdx]}！準備和第 ${i + 1} 項（${temp}）交換，先把 ${temp} 存進「暫存」。`
+                    });
+
+                    arr[i] = arr[minIdx];
+                    arr[minIdx] = temp;
                     swaps++;
-                    recordStep(list, arr, {
-                        active: [i, minIdx],
-                        sorted,
-                        comparisons,
-                        swaps,
-                        line: 5,
-                        msg: `將本輪最小值「${minVal}」與未排序區第一個數字「${oldVal}」交換位置！`
+
+                    list.push({
+                        arr: [...arr], comparing: [], minOrKey: null, swapping: [i, minIdx], sorted: [...sorted],
+                        compares, swaps, line: 'sel-swap-2',
+                        vars: { i: i + 1, j: '-', '最小值位置': minIdx + 1, '暫存': temp },
+                        desc: `交換完成！第 ${i + 1} 項現在是 ${arr[i]}，第 ${minIdx + 1} 項變成 ${arr[minIdx]}。`
                     });
                 }
 
                 sorted.push(i);
-                recordStep(list, arr, {
-                    sorted,
-                    comparisons,
-                    swaps,
-                    line: 6,
-                    msg: `數字「${arr[i]}」已排定在位置 ${i + 1}。`
-                });
             }
+            sorted.push(n - 1);
 
-            const allSorted = Array.from({ length: n }, (_, k) => k);
-            recordStep(list, arr, {
-                sorted: allSorted,
-                comparisons,
-                swaps,
-                line: -1,
-                msg: `🎉 選擇排序完成！總共進行了 ${comparisons} 次比較與 ${swaps} 次交換。`
+            list.push({
+                arr: [...arr], comparing: [], minOrKey: null, swapping: [], sorted: [0, 1, 2, 3, 4],
+                compares, swaps, line: 'done',
+                vars: { i: 5, j: '-', '最小值位置': '-', '暫存': '-' },
+                desc: `🎉 排序完成！最終結果為 [${arr.join(', ')}]，總共比較了 ${compares} 次、交換了 ${swaps} 次。`
             });
+
             return list;
         }
 
-        // 3. 插入排序步驟生成器
-        function generateInsertionSortSteps(inputArr) {
-            const arr = [...inputArr];
+        // 插入排序法步驟產生器
+        function generateInsertionSteps(src) {
+            const arr = [...src];
             const n = arr.length;
             const list = [];
-            let comparisons = 0;
+            let compares = 0;
             let swaps = 0;
 
-            recordStep(list, arr, {
-                sorted: [0],
-                comparisons,
-                swaps,
-                line: 0,
-                msg: `先將第 1 個數字「${arr[0]}」視為已經排好的區域。`
+            list.push({
+                arr: [...arr], comparing: [], minOrKey: null, swapping: [], sorted: [0],
+                compares, swaps, line: 'hat',
+                vars: { i: '-', j: '-', '基準值': '-' },
+                desc: `準備開始「插入排序法」！我們把第 1 個數字（${arr[0]}）視為已經排好的部分。`
             });
 
             for (let i = 1; i < n; i++) {
                 const key = arr[i];
                 let j = i - 1;
-                const sortedZone = Array.from({ length: i }, (_, k) => k);
+                const sortedPrefix = Array.from({ length: i }, (_, k) => k);
 
-                recordStep(list, arr, {
-                    active: [i],
-                    sorted: sortedZone,
-                    comparisons,
-                    swaps,
-                    line: 2,
-                    msg: `拿出第 ${i + 1} 個數字「${key}」作為鍵值 (Key)，準備插入左邊已排序區。`
+                list.push({
+                    arr: [...arr], comparing: [], minOrKey: i, swapping: [], sorted: sortedPrefix,
+                    compares, swaps, line: 'ins-set-key',
+                    vars: { i: i + 1, j: '-', '基準值': key },
+                    desc: `取出第 ${i + 1} 項作為「基準值」（${key}），準備插入到前面已排序的數字中。`
                 });
 
                 while (j >= 0) {
-                    comparisons++;
-                    recordStep(list, arr, {
-                        comparing: [j],
-                        active: [j + 1],
-                        sorted: sortedZone.filter(idx => idx !== j),
-                        comparisons,
-                        swaps,
-                        line: 3,
-                        msg: `比較左邊數字「${arr[j]}」是否大於鍵值「${key}」...`
+                    compares++;
+                    const isGreater = arr[j] > key;
+                    list.push({
+                        arr: [...arr], comparing: [j], minOrKey: j + 1, swapping: [], sorted: [],
+                        compares, swaps, line: 'ins-while',
+                        vars: { i: i + 1, j: j + 1, '基準值': key },
+                        desc: `比較第 ${j + 1} 項（${arr[j]}）是否大於基準值（${key}）：${isGreater ? '是的，需要往右移！' : '否，找到插入位置了！'}`
                     });
 
-                    if (arr[j] > key) {
+                    if (isGreater) {
                         arr[j + 1] = arr[j];
-                        arr[j] = key; // 視覺上讓 key 一起往左移，學生更容易理解
                         swaps++;
-                        recordStep(list, arr, {
-                            active: [j],
-                            comparing: [j + 1],
-                            sorted: sortedZone.filter(idx => idx !== j),
-                            comparisons,
-                            swaps,
-                            line: 4,
-                            msg: `因為 ${arr[j + 1]} > ${key}，將「${arr[j + 1]}」向右移一格，為鍵值騰出空間。`
+                        list.push({
+                            arr: [...arr], comparing: [], minOrKey: j, swapping: [j, j + 1], sorted: [],
+                            compares, swaps, line: 'ins-shift',
+                            vars: { i: i + 1, j: j + 1, '基準值': key },
+                            desc: `將較大的數字 ${arr[j]} 往右移動到第 ${j + 2} 項，騰出空間。`
                         });
                         j--;
                     } else {
@@ -658,279 +758,405 @@
                 }
 
                 arr[j + 1] = key;
-                const newSortedZone = Array.from({ length: i + 1 }, (_, k) => k);
-                recordStep(list, arr, {
-                    sorted: newSortedZone,
-                    active: [j + 1],
-                    comparisons,
-                    swaps,
-                    line: 6,
-                    msg: `將鍵值「${key}」插入位置 ${j + 2}！前 ${i + 1} 個數字已排序完成。`
+                const newSorted = Array.from({ length: i + 1 }, (_, k) => k);
+                list.push({
+                    arr: [...arr], comparing: [], minOrKey: j + 1, swapping: [], sorted: newSorted,
+                    compares, swaps, line: 'ins-insert',
+                    vars: { i: i + 1, j: j + 1, '基準值': key },
+                    desc: `把基準值 ${key} 插入到第 ${j + 2} 項！目前前 ${i + 1} 個數字已排好順序。`
                 });
             }
 
-            const allSorted = Array.from({ length: n }, (_, k) => k);
-            recordStep(list, arr, {
-                sorted: allSorted,
-                comparisons,
-                swaps,
-                line: -1,
-                msg: `🎉 插入排序完成！總共進行了 ${comparisons} 次比較與 ${swaps} 次移動。`
+            list.push({
+                arr: [...arr], comparing: [], minOrKey: null, swapping: [], sorted: [0, 1, 2, 3, 4],
+                compares, swaps, line: 'done',
+                vars: { i: 5, j: '-', '基準值': '-' },
+                desc: `🎉 排序完成！最終結果為 [${arr.join(', ')}]，總共比較了 ${compares} 次、移動了 ${swaps} 次。`
             });
+
             return list;
         }
 
-        // ========================
-        // 畫面渲染函式
-        // ========================
-        function renderBars(arr, { comparing = [], active = [], sorted = [] } = {}) {
-            barsContainer.innerHTML = '';
+        // 氣泡排序法步驟產生器
+        function generateBubbleSteps(src) {
+            const arr = [...src];
+            const n = arr.length;
+            const list = [];
+            let compares = 0;
+            let swaps = 0;
+            const sorted = [];
 
-            arr.forEach((val, idx) => {
-                const barWrapper = document.createElement('div');
-                barWrapper.className = 'flex flex-col items-center justify-end h-full flex-1 min-w-0 max-w-[96px]';
+            list.push({
+                arr: [...arr], comparing: [], minOrKey: null, swapping: [], sorted: [],
+                compares, swaps, line: 'hat',
+                vars: { i: '-', j: '-', '暫存': '-' },
+                desc: `準備開始「氣泡排序法」！原始數字為 [${arr.join(', ')}]。`
+            });
 
-                // 決定顏色狀態
-                let colorClass = 'bg-indigo-500'; // 預設未排序
-                let textClass = 'text-slate-700 font-bold';
-                if (active.includes(idx)) {
-                    colorClass = 'bg-rose-500 shadow-md';
-                    textClass = 'text-rose-600 font-bold scale-110';
-                } else if (comparing.includes(idx)) {
-                    colorClass = 'bg-amber-400 shadow-sm';
-                    textClass = 'text-amber-700 font-bold scale-105';
-                } else if (sorted.includes(idx)) {
-                    colorClass = 'bg-emerald-500';
-                    textClass = 'text-emerald-700 font-bold';
+            for (let i = 0; i < n - 1; i++) {
+                for (let j = 0; j < n - 1 - i; j++) {
+                    compares++;
+                    const shouldSwap = arr[j] > arr[j + 1];
+                    list.push({
+                        arr: [...arr], comparing: [j, j + 1], minOrKey: null, swapping: [], sorted: [...sorted],
+                        compares, swaps, line: 'bub-if',
+                        vars: { i: i + 1, j: j + 1, '暫存': '-' },
+                        desc: `比較相鄰的第 ${j + 1} 項（${arr[j]}）與第 ${j + 2} 項（${arr[j + 1]}）：${shouldSwap ? `${arr[j]} > ${arr[j + 1]}，需要交換！` : `${arr[j]} ≤ ${arr[j + 1]}，順序正確不用交換。`}`
+                    });
+
+                    if (shouldSwap) {
+                        const temp = arr[j];
+                        list.push({
+                            arr: [...arr], comparing: [], minOrKey: null, swapping: [j, j + 1], sorted: [...sorted],
+                            compares, swaps, line: 'bub-swap-1',
+                            vars: { i: i + 1, j: j + 1, '暫存': temp },
+                            desc: `先把左邊的 ${temp} 放到變數「暫存」中。`
+                        });
+
+                        arr[j] = arr[j + 1];
+                        arr[j + 1] = temp;
+                        swaps++;
+
+                        list.push({
+                            arr: [...arr], comparing: [], minOrKey: null, swapping: [j, j + 1], sorted: [...sorted],
+                            compares, swaps, line: 'bub-swap-2',
+                            vars: { i: i + 1, j: j + 1, '暫存': temp },
+                            desc: `交換完成！第 ${j + 1} 項是 ${arr[j]}，第 ${j + 2} 項是 ${arr[j + 1]}。`
+                        });
+                    }
                 }
-
-                // 上方數字標籤
-                const label = document.createElement('span');
-                label.className = `text-base sm:text-lg font-mono-code mb-2 select-none transition-transform ${textClass}`;
-                label.textContent = val;
-
-                // 直條本體 (依 1~50 範圍等比例計算高度)
-                const bar = document.createElement('div');
-                const heightPercent = Math.max((val / MAX_VAL) * 84, 10);
-                bar.className = `bar-item w-full rounded-t-xl ${colorClass}`;
-                bar.style.height = `${heightPercent}%`;
-
-                barWrapper.appendChild(label);
-                barWrapper.appendChild(bar);
-                barsContainer.appendChild(barWrapper);
-            });
-        }
-
-        function renderAlgoInfo() {
-            const info = ALGO_INFO[currentAlgo];
-            infoTitle.textContent = info.title;
-            infoDesc.textContent = info.desc;
-            compBest.textContent = info.best;
-            compAvg.textContent = info.avg;
-            compWorst.textContent = info.worst;
-
-            pseudocodeContainer.innerHTML = '';
-            info.code.forEach((lineText, idx) => {
-                const div = document.createElement('div');
-                div.className = 'pseudo-line px-2.5 py-1.5 rounded border-l-4 border-transparent whitespace-pre';
-                div.dataset.line = idx;
-                div.textContent = lineText;
-                pseudocodeContainer.appendChild(div);
-            });
-        }
-
-        function highlightPseudocode(lineIndex) {
-            const lines = pseudocodeContainer.querySelectorAll('.pseudo-line');
-            lines.forEach((el) => {
-                if (Number(el.dataset.line) === lineIndex) {
-                    el.classList.add('active');
-                } else {
-                    el.classList.remove('active');
-                }
-            });
-        }
-
-        function applyStep(step) {
-            renderBars(step.array, {
-                comparing: step.comparing,
-                active: step.active,
-                sorted: step.sorted
-            });
-            statComparisons.textContent = step.comparisons;
-            statSwaps.textContent = step.swaps;
-            explanationText.textContent = step.msg;
-            highlightPseudocode(step.line);
-        }
-
-        // ========================
-        // 播放與控制邏輯
-        // ========================
-        function rebuildSteps() {
-            stopPlaying();
-            currentStepIndex = -1;
-            if (currentAlgo === 'bubble') {
-                steps = generateBubbleSortSteps(originalArray);
-            } else if (currentAlgo === 'selection') {
-                steps = generateSelectionSortSteps(originalArray);
-            } else {
-                steps = generateInsertionSortSteps(originalArray);
+                sorted.push(n - 1 - i);
             }
-            renderBars(originalArray);
-            statComparisons.textContent = '0';
-            statSwaps.textContent = '0';
-            explanationText.textContent = '準備就緒！點擊「開始排序」自動播放，或點擊「單步執行」一步步觀察演算法的運作。';
-            highlightPseudocode(-1);
+            sorted.push(0);
+
+            list.push({
+                arr: [...arr], comparing: [], minOrKey: null, swapping: [], sorted: [0, 1, 2, 3, 4],
+                compares, swaps, line: 'done',
+                vars: { i: 4, j: '-', '暫存': '-' },
+                desc: `🎉 排序完成！最終結果為 [${arr.join(', ')}]，總共比較了 ${compares} 次、交換了 ${swaps} 次。`
+            });
+
+            return list;
         }
 
+        // -------- 5. 渲染目前步驟到畫面與 Scratch 積木 --------
+        function renderCurrentStep() {
+            const st = steps[currentStepIndex];
+            if (!st) return;
+
+            // 更新文字與統計
+            document.getElementById('step-counter').textContent = `步驟 ${currentStepIndex} / ${steps.length - 1}`;
+            document.getElementById('stat-compare').textContent = st.compares;
+            document.getElementById('stat-swap').textContent = st.swaps;
+            document.getElementById('step-description').textContent = st.desc;
+
+            // 按鈕禁用狀態
+            document.getElementById('btn-prev').disabled = currentStepIndex === 0;
+            document.getElementById('btn-next').disabled = currentStepIndex === steps.length - 1;
+
+            // 渲染長條圖與卡片
+            const barsContainer = document.getElementById('bars-container');
+            const cardsContainer = document.getElementById('cards-container');
+            barsContainer.innerHTML = '';
+            cardsContainer.innerHTML = '';
+
+            st.arr.forEach((val, idx) => {
+                // 判斷顏色狀態
+                let barColor = 'bg-sky-500';
+                let cardStyle = 'bg-white border-sky-300 text-sky-700';
+
+                if (st.sorted.includes(idx)) {
+                    barColor = 'bg-emerald-500';
+                    cardStyle = 'bg-emerald-50 border-emerald-400 text-emerald-700';
+                }
+                if (st.comparing.includes(idx)) {
+                    barColor = 'bg-amber-400';
+                    cardStyle = 'bg-amber-50 border-amber-400 text-amber-800';
+                }
+                if (st.minOrKey === idx) {
+                    barColor = 'bg-purple-500';
+                    cardStyle = 'bg-purple-50 border-purple-500 text-purple-800';
+                }
+                if (st.swapping.includes(idx)) {
+                    barColor = 'bg-rose-500';
+                    cardStyle = 'bg-rose-50 border-rose-500 text-rose-800';
+                }
+
+                // 長條高度比例 (1~50 對應 20%~100%)
+                const heightPercent = Math.max(18, Math.round((val / 50) * 100));
+
+                const barWrapper = document.createElement('div');
+                barWrapper.className = 'flex flex-col items-center justify-end h-full w-12 sm:w-16';
+                barWrapper.innerHTML = `
+                    <span class="font-num text-xs font-bold text-slate-500 mb-1">${val}</span>
+                    <div class="bar-item w-full rounded-t-xl shadow-sm ${barColor}" style="height: ${heightPercent}%;"></div>
+                `;
+                barsContainer.appendChild(barWrapper);
+
+                // 數字卡片（可點擊手動交換）
+                const isSelected = selectedManualIdx === idx;
+                const card = document.createElement('div');
+                card.className = `card-item w-12 sm:w-16 flex flex-col items-center cursor-pointer ${isSelected ? 'card-selected' : ''}`;
+                card.onclick = () => handleManualSwap(idx);
+                card.innerHTML = `
+                    <div class="w-12 h-12 sm:w-16 sm:h-16 rounded-2xl border-2 shadow-sm flex items-center justify-center font-num text-xl sm:text-2xl font-bold ${cardStyle} ${isSelected ? 'ring-4 ring-indigo-400' : ''}">
+                        ${val}
+                    </div>
+                    <span class="text-[11px] font-bold text-slate-400 mt-1.5">第 ${idx + 1} 項</span>
+                `;
+                cardsContainer.appendChild(card);
+            });
+
+            // 渲染 Scratch 變數監看器
+            const varBox = document.getElementById('variables-monitor');
+            varBox.innerHTML = '';
+            Object.entries(st.vars).forEach(([k, v]) => {
+                const chip = document.createElement('div');
+                chip.className = 'inline-flex items-center rounded-md border border-orange-300 bg-white overflow-hidden shadow-xs text-xs font-bold';
+                chip.innerHTML = `
+                    <span class="px-2 py-0.5 bg-slate-100 text-slate-700">${k}</span>
+                    <span class="px-2 py-0.5 bg-[#FF8C1A] text-white font-num min-w-[26px] text-center">${v}</span>
+                `;
+                varBox.appendChild(chip);
+            });
+
+            // 更新右側 Scratch 積木高亮行
+            document.querySelectorAll('.scratch-line').forEach(el => el.classList.remove('active-line'));
+            if (st.line) {
+                const target = document.getElementById(`sc-${st.line}`);
+                if (target) {
+                    target.classList.add('active-line');
+                }
+            }
+        }
+
+        // 學生手動點擊交換練習
+        function handleManualSwap(idx) {
+            stopAutoPlay();
+            if (selectedManualIdx === null) {
+                selectedManualIdx = idx;
+                renderCurrentStep();
+                showToast(`已選取第 ${idx + 1} 項，再點另一張卡片即可交換！`);
+            } else if (selectedManualIdx === idx) {
+                selectedManualIdx = null;
+                renderCurrentStep();
+            } else {
+                const a = selectedManualIdx;
+                const b = idx;
+                // 直接修改 initialNumbers 並重置為手動後的順序
+                const arr = [...steps[currentStepIndex].arr];
+                const temp = arr[a];
+                arr[a] = arr[b];
+                arr[b] = temp;
+                initialNumbers = arr;
+                selectedManualIdx = null;
+                rebuildStepsAndRender();
+                showToast(`已手動交換第 ${a + 1} 項與第 ${b + 1} 項！`);
+            }
+        }
+
+        // -------- 6. 播放控制 --------
         function nextStep() {
+            selectedManualIdx = null;
             if (currentStepIndex < steps.length - 1) {
                 currentStepIndex++;
-                applyStep(steps[currentStepIndex]);
-                return true;
+                renderCurrentStep();
             } else {
-                stopPlaying();
-                return false;
+                stopAutoPlay();
             }
         }
 
-        function startPlaying() {
-            if (currentStepIndex >= steps.length - 1) {
-                // 如果已經播放完畢，從頭開始
-                currentStepIndex = -1;
+        function prevStep() {
+            stopAutoPlay();
+            selectedManualIdx = null;
+            if (currentStepIndex > 0) {
+                currentStepIndex--;
+                renderCurrentStep();
             }
-            isPlaying = true;
-            iconPlay.classList.add('hidden');
-            iconPause.classList.remove('hidden');
-            textPlay.textContent = '暫停';
-
-            function tick() {
-                if (!isPlaying) return;
-                const hasMore = nextStep();
-                if (hasMore && isPlaying) {
-                    playTimer = setTimeout(tick, SPEED_MAP[speedLevel].delay);
-                }
-            }
-            tick();
         }
 
-        function stopPlaying() {
-            isPlaying = false;
-            if (playTimer) {
-                clearTimeout(playTimer);
-                playTimer = null;
-            }
-            iconPlay.classList.remove('hidden');
-            iconPause.classList.add('hidden');
-            textPlay.textContent = '開始排序';
+        function resetSorting() {
+            stopAutoPlay();
+            selectedManualIdx = null;
+            currentStepIndex = 0;
+            renderCurrentStep();
+            showToast('已重置到最初的順序！');
         }
 
-        // ========================
-        // 事件監聽綁定
-        // ========================
-        btnPlay.addEventListener('click', () => {
-            if (isPlaying) {
-                stopPlaying();
+        function toggleAutoPlay() {
+            if (autoPlayTimer) {
+                stopAutoPlay();
             } else {
-                startPlaying();
-            }
-        });
-
-        btnStep.addEventListener('click', () => {
-            stopPlaying();
-            nextStep();
-        });
-
-        btnReset.addEventListener('click', () => {
-            rebuildSteps();
-        });
-
-        btnRandom.addEventListener('click', () => {
-            originalArray = generateRandomArray(ARRAY_LENGTH);
-            syncInputsWithArray(originalArray);
-            rebuildSteps();
-        });
-
-        modeRandomBtn.addEventListener('click', () => {
-            modeRandomBtn.classList.add('bg-white', 'text-indigo-700', 'shadow-sm');
-            modeRandomBtn.classList.remove('text-slate-600');
-            modeCustomBtn.classList.remove('bg-white', 'text-indigo-700', 'shadow-sm');
-            modeCustomBtn.classList.add('text-slate-600');
-
-            panelRandom.classList.remove('hidden');
-            panelCustom.classList.add('hidden');
-            panelCustom.classList.remove('flex');
-            hideCustomError();
-        });
-
-        modeCustomBtn.addEventListener('click', () => {
-            modeCustomBtn.classList.add('bg-white', 'text-indigo-700', 'shadow-sm');
-            modeCustomBtn.classList.remove('text-slate-600');
-            modeRandomBtn.classList.remove('bg-white', 'text-indigo-700', 'shadow-sm');
-            modeRandomBtn.classList.add('text-slate-600');
-
-            panelRandom.classList.add('hidden');
-            panelCustom.classList.remove('hidden');
-            panelCustom.classList.add('flex');
-            syncInputsWithArray(originalArray);
-        });
-
-        btnApplyCustom.addEventListener('click', () => {
-            const parsed = [];
-            for (let i = 0; i < customInputs.length; i++) {
-                const raw = customInputs[i].value.trim();
-                if (raw === '') {
-                    showCustomError(`第 ${i + 1} 個數字不能是空白喔！請輸入 1 到 50 之間的整數。`);
-                    customInputs[i].focus();
-                    return;
+                if (currentStepIndex >= steps.length - 1) {
+                    currentStepIndex = 0;
+                    renderCurrentStep();
                 }
-                const num = Number(raw);
-                if (!Number.isInteger(num) || num < MIN_VAL || num > MAX_VAL) {
-                    showCustomError(`第 ${i + 1} 個數字「${raw}」不符合規定！請輸入 1 到 50 之間的整數。`);
-                    customInputs[i].focus();
-                    return;
-                }
-                parsed.push(num);
+                const speed = Number(document.getElementById('speed-select').value);
+                document.getElementById('play-icon').textContent = '⏸';
+                document.getElementById('play-text').textContent = '暫停';
+                autoPlayTimer = setInterval(() => {
+                    if (currentStepIndex < steps.length - 1) {
+                        nextStep();
+                    } else {
+                        stopAutoPlay();
+                    }
+                }, speed);
             }
+        }
 
-            hideCustomError();
-            originalArray = parsed;
-            rebuildSteps();
-            explanationText.textContent = `已套用你輸入的 5 個數字：[${originalArray.join(', ')}]。點擊「開始排序」或「單步執行」開始觀察吧！`;
-        });
+        function stopAutoPlay() {
+            if (autoPlayTimer) {
+                clearInterval(autoPlayTimer);
+                autoPlayTimer = null;
+            }
+            document.getElementById('play-icon').textContent = '▶';
+            document.getElementById('play-text').textContent = '自動播放';
+        }
 
-        sliderSpeed.addEventListener('input', (e) => {
-            speedLevel = Number(e.target.value);
-            valSpeed.textContent = SPEED_MAP[speedLevel].label;
-        });
+        function changeSpeed() {
+            if (autoPlayTimer) {
+                stopAutoPlay();
+                toggleAutoPlay();
+            }
+        }
 
-        algoTabs.forEach((tab) => {
-            tab.addEventListener('click', () => {
-                const selected = tab.dataset.algo;
-                if (selected === currentAlgo) return;
-                currentAlgo = selected;
-
-                // 更新頁籤樣式
-                algoTabs.forEach((t) => {
-                    t.classList.remove('bg-white', 'text-indigo-700', 'shadow-sm');
-                    t.classList.add('text-slate-600');
-                });
-                tab.classList.add('bg-white', 'text-indigo-700', 'shadow-sm');
-                tab.classList.remove('text-slate-600');
-
-                renderAlgoInfo();
-                rebuildSteps();
-            });
-        });
-
-        // ========================
-        // 初始化頁面
-        // ========================
-        window.addEventListener('DOMContentLoaded', () => {
-            originalArray = [...DEFAULT_ARRAY];
-            syncInputsWithArray(originalArray);
-            renderAlgoInfo();
-            rebuildSteps();
-        });
+        // -------- 7. 渲染擬真 Scratch 3.0 積木 HTML --------
+        function renderScratchBlocks(algo) {
+            const container = document.getElementById('scratch-code-container');
+            if (algo === 'selection') {
+                container.innerHTML = `
+                    <div id="sc-hat" class="scratch-line">
+                        <div class="s-block s-hat">當 🚩 被點擊</div>
+                    </div>
+                    <div class="scratch-line">
+                        <div class="s-block s-var">變數 <span class="s-dropdown">i ▾</span> 設為 <span class="s-input">1</span></div>
+                    </div>
+                    <div class="scratch-line">
+                        <div class="s-block s-control">重複 <span class="s-op"><span class="s-list-pill">清單 數字 長度</span> - <span class="s-input">1</span></span> 次</div>
+                    </div>
+                    <div class="s-c-wrapper">
+                        <div id="sc-sel-set-min" class="scratch-line">
+                            <div class="s-block s-var">變數 <span class="s-dropdown">最小值位置 ▾</span> 設為 <span class="s-var-pill">i</span></div>
+                        </div>
+                        <div class="scratch-line">
+                            <div class="s-block s-var">變數 <span class="s-dropdown">j ▾</span> 設為 <span class="s-op"><span class="s-var-pill">i</span> + <span class="s-input">1</span></span></div>
+                        </div>
+                        <div class="scratch-line">
+                            <div class="s-block s-control">重複直到 <span class="s-op-bool"><span class="s-var-pill">j</span> &gt; <span class="s-list-pill">清單 數字 長度</span></span></div>
+                        </div>
+                        <div class="s-c-wrapper">
+                            <div id="sc-sel-if" class="scratch-line">
+                                <div class="s-block s-control">如果 <span class="s-op-bool"><span class="s-list-pill">第 <span class="s-var-pill">j</span> 項 (數字)</span> &lt; <span class="s-list-pill">第 <span class="s-var-pill">最小值位置</span> 項 (數字)</span></span> 那麼</div>
+                            </div>
+                            <div class="s-c-wrapper">
+                                <div id="sc-sel-update-min" class="scratch-line">
+                                    <div class="s-block s-var">變數 <span class="s-dropdown">最小值位置 ▾</span> 設為 <span class="s-var-pill">j</span></div>
+                                </div>
+                            </div>
+                            <div class="scratch-line">
+                                <div class="s-block s-var">變數 <span class="s-dropdown">j ▾</span> 改變 <span class="s-input">1</span></div>
+                            </div>
+                        </div>
+                        <div id="sc-sel-swap-1" class="scratch-line">
+                            <div class="s-block s-var">變數 <span class="s-dropdown">暫存 ▾</span> 設為 <span class="s-list-pill">第 <span class="s-var-pill">i</span> 項 (數字)</span></div>
+                        </div>
+                        <div id="sc-sel-swap-2" class="scratch-line">
+                            <div class="s-block s-list">替換 <span class="s-dropdown">數字 ▾</span> 的第 <span class="s-var-pill">i</span> 項為 <span class="s-list-pill">第 <span class="s-var-pill">最小值位置</span> 項 (數字)</span></div><br>
+                            <div class="s-block s-list">替換 <span class="s-dropdown">數字 ▾</span> 的第 <span class="s-var-pill">最小值位置</span> 項為 <span class="s-var-pill">暫存</span></div>
+                        </div>
+                        <div class="scratch-line">
+                            <div class="s-block s-var">變數 <span class="s-dropdown">i ▾</span> 改變 <span class="s-input">1</span></div>
+                        </div>
+                    </div>
+                    <div id="sc-done" class="scratch-line">
+                        <div class="s-block" style="background:#9966FF; border-color:#774DCB;">說出 <span class="s-input">排序完成！</span></div>
+                    </div>
+                `;
+            } else if (algo === 'insertion') {
+                container.innerHTML = `
+                    <div id="sc-hat" class="scratch-line">
+                        <div class="s-block s-hat">當 🚩 被點擊</div>
+                    </div>
+                    <div class="scratch-line">
+                        <div class="s-block s-var">變數 <span class="s-dropdown">i ▾</span> 設為 <span class="s-input">2</span></div>
+                    </div>
+                    <div class="scratch-line">
+                        <div class="s-block s-control">重複直到 <span class="s-op-bool"><span class="s-var-pill">i</span> &gt; <span class="s-list-pill">清單 數字 長度</span></span></div>
+                    </div>
+                    <div class="s-c-wrapper">
+                        <div id="sc-ins-set-key" class="scratch-line">
+                            <div class="s-block s-var">變數 <span class="s-dropdown">基準值 ▾</span> 設為 <span class="s-list-pill">第 <span class="s-var-pill">i</span> 項 (數字)</span></div>
+                        </div>
+                        <div class="scratch-line">
+                            <div class="s-block s-var">變數 <span class="s-dropdown">j ▾</span> 設為 <span class="s-op"><span class="s-var-pill">i</span> - <span class="s-input">1</span></span></div>
+                        </div>
+                        <div id="sc-ins-while" class="scratch-line">
+                            <div class="s-block s-control">重複直到 <span class="s-op-bool"><span class="s-var-pill">j</span> &lt; <span class="s-input">1</span> 或 <span class="s-list-pill">第 <span class="s-var-pill">j</span> 項</span> &lt; <span class="s-var-pill">基準值</span></span></div>
+                        </div>
+                        <div class="s-c-wrapper">
+                            <div id="sc-ins-shift" class="scratch-line">
+                                <div class="s-block s-list">替換 <span class="s-dropdown">數字 ▾</span> 的第 <span class="s-op"><span class="s-var-pill">j</span> + <span class="s-input">1</span></span> 項為 <span class="s-list-pill">第 <span class="s-var-pill">j</span> 項 (數字)</span></div>
+                            </div>
+                            <div class="scratch-line">
+                                <div class="s-block s-var">變數 <span class="s-dropdown">j ▾</span> 改變 <span class="s-input">-1</span></div>
+                            </div>
+                        </div>
+                        <div id="sc-ins-insert" class="scratch-line">
+                            <div class="s-block s-list">替換 <span class="s-dropdown">數字 ▾</span> 的第 <span class="s-op"><span class="s-var-pill">j</span> + <span class="s-input">1</span></span> 項為 <span class="s-var-pill">基準值</span></div>
+                        </div>
+                        <div class="scratch-line">
+                            <div class="s-block s-var">變數 <span class="s-dropdown">i ▾</span> 改變 <span class="s-input">1</span></div>
+                        </div>
+                    </div>
+                    <div id="sc-done" class="scratch-line">
+                        <div class="s-block" style="background:#9966FF; border-color:#774DCB;">說出 <span class="s-input">排序完成！</span></div>
+                    </div>
+                `;
+            } else {
+                container.innerHTML = `
+                    <div id="sc-hat" class="scratch-line">
+                        <div class="s-block s-hat">當 🚩 被點擊</div>
+                    </div>
+                    <div class="scratch-line">
+                        <div class="s-block s-var">變數 <span class="s-dropdown">i ▾</span> 設為 <span class="s-input">1</span></div>
+                    </div>
+                    <div class="scratch-line">
+                        <div class="s-block s-control">重複 <span class="s-op"><span class="s-list-pill">清單 數字 長度</span> - <span class="s-input">1</span></span> 次</div>
+                    </div>
+                    <div class="s-c-wrapper">
+                        <div class="scratch-line">
+                            <div class="s-block s-var">變數 <span class="s-dropdown">j ▾</span> 設為 <span class="s-input">1</span></div>
+                        </div>
+                        <div class="scratch-line">
+                            <div class="s-block s-control">重複 <span class="s-op"><span class="s-list-pill">清單 數字 長度</span> - <span class="s-var-pill">i</span></span> 次</div>
+                        </div>
+                        <div class="s-c-wrapper">
+                            <div id="sc-bub-if" class="scratch-line">
+                                <div class="s-block s-control">如果 <span class="s-op-bool"><span class="s-list-pill">第 <span class="s-var-pill">j</span> 項 (數字)</span> &gt; <span class="s-list-pill">第 <span class="s-op"><span class="s-var-pill">j</span> + <span class="s-input">1</span></span> 項 (數字)</span></span> 那麼</div>
+                            </div>
+                            <div class="s-c-wrapper">
+                                <div id="sc-bub-swap-1" class="scratch-line">
+                                    <div class="s-block s-var">變數 <span class="s-dropdown">暫存 ▾</span> 設為 <span class="s-list-pill">第 <span class="s-var-pill">j</span> 項 (數字)</span></div>
+                                </div>
+                                <div id="sc-bub-swap-2" class="scratch-line">
+                                    <div class="s-block s-list">替換 <span class="s-dropdown">數字 ▾</span> 的第 <span class="s-var-pill">j</span> 項為 <span class="s-list-pill">第 <span class="s-op"><span class="s-var-pill">j</span> + <span class="s-input">1</span></span> 項 (數字)</span></div><br>
+                                    <div class="s-block s-list">替換 <span class="s-dropdown">數字 ▾</span> 的第 <span class="s-op"><span class="s-var-pill">j</span> + <span class="s-input">1</span></span> 項為 <span class="s-var-pill">暫存</span></div>
+                                </div>
+                            </div>
+                            <div class="scratch-line">
+                                <div class="s-block s-var">變數 <span class="s-dropdown">j ▾</span> 改變 <span class="s-input">1</span></div>
+                            </div>
+                        </div>
+                        <div class="scratch-line">
+                            <div class="s-block s-var">變數 <span class="s-dropdown">i ▾</span> 改變 <span class="s-input">1</span></div>
+                        </div>
+                    </div>
+                    <div id="sc-done" class="scratch-line">
+                        <div class="s-block" style="background:#9966FF; border-color:#774DCB;">說出 <span class="s-input">排序完成！</span></div>
+                    </div>
+                `;
+            }
+        }
     </script>
 </body>
 </html>
